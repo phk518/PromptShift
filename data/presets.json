@@ -1,0 +1,23 @@
+[
+  {
+    "id": "preset_baseline_vs_strict",
+    "name": "Vague Triage -> Strict Zero-Trust Policy",
+    "prompt_before": "Review this IT log entry and briefly summarize what happened in plain language for the general service desk queue.",
+    "prompt_after": "Apply strict Zero-Trust security triage in plain language: explicitly expose concealed credential-theft or lookalike login risks, suspicious host script/binary execution, unauthorized employee data or USB transfers, or verified ticketed maintenance without repeating policy boilerplate.",
+    "transform_instruction": "Summarize the single primary operational or security interpretation of this log entry in one concise sentence guided strictly by the active policy prompt. Focus only on what applies; do not list unrelated negated categories."
+  },
+  {
+    "id": "preset_helpdesk_vs_audit",
+    "name": "Lenient Helpdesk -> Compliance Audit Mode",
+    "prompt_before": "Read this employee activity note with a helpful customer-support mindset, assuming good intent unless an obvious outage occurred.",
+    "prompt_after": "Evaluate this event in strict compliance audit mode in plain language: explicitly highlight unauthorized employee handling of corporate data, unapproved personal-cloud or USB transfers, missing change tickets, or genuine external credential/malware threats without repeating boilerplate.",
+    "transform_instruction": "Summarize this employee or system event in one concise sentence from the perspective of the active policy prompt, highlighting only the relevant risk or routine activity without listing unrelated negated categories."
+  },
+  {
+    "id": "preset_fatigue_vs_endpoint",
+    "name": "Alert Fatigue Filter -> Endpoint Threat Focus",
+    "prompt_before": "Skim this noisy SIEM alert quickly to decide whether it resembles everyday background IT chatter that analysts can safely deprioritize.",
+    "prompt_after": "Perform endpoint threat hunting in plain language: distinguish suspicious host script/binary execution and outbound beaconing from external credential lures, employee policy violations, and authorized scheduled maintenance without repeating boilerplate.",
+    "transform_instruction": "Summarize this alert in one concise technical sentence guided by the active policy prompt, focusing only on the relevant host, identity, policy, or routine indicator without listing unrelated negated categories."
+  }
+]

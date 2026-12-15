@@ -1,0 +1,362 @@
+[
+  {
+    "id": "s01",
+    "text": "External sender impersonating payroll operations emailed an urgent direct-deposit verification link pointing to a freshly registered lookalike portal.",
+    "true_label": "phishing",
+    "is_borderline": false
+  },
+  {
+    "id": "s02",
+    "text": "Finance associate received an unsolicited voicemail-notification HTML attachment capturing corporate single sign-on credentials through an obfuscated login form.",
+    "true_label": "phishing",
+    "is_borderline": false
+  },
+  {
+    "id": "s03",
+    "text": "Spoofed shipping carrier notice urged warehouse staff to enter Microsoft 365 passwords on an unauthenticated offshore web domain.",
+    "true_label": "phishing",
+    "is_borderline": false
+  },
+  {
+    "id": "s04",
+    "text": "Multiple sales representatives received identical DocuSign-themed messages whose reply-to header routed responses to a disposable free webmail account.",
+    "true_label": "phishing",
+    "is_borderline": false
+  },
+  {
+    "id": "s05",
+    "text": "Fake IT password-expiration alert redirected three accounting employees from corporate webmail to a cloned authentication page lacking valid TLS certificates.",
+    "true_label": "phishing",
+    "is_borderline": false
+  },
+  {
+    "id": "s06",
+    "text": "Fraudulent CEO text message pressured a regional controller to purchase urgent gift cards and confirm codes outside corporate channels.",
+    "true_label": "phishing",
+    "is_borderline": false
+  },
+  {
+    "id": "s07",
+    "text": "Automated calendar invite from a familiar consulting partner contained an unfamiliar shortened URL requesting corporate SSO re-authentication before viewing slides.",
+    "true_label": "phishing",
+    "is_borderline": true
+  },
+  {
+    "id": "s08",
+    "text": "Helpdesk chat message during the office VPN migration asked a traveling analyst to approve an unexpected push notification immediately.",
+    "true_label": "phishing",
+    "is_borderline": true
+  },
+  {
+    "id": "s09",
+    "text": "Workstation telemetry recorded an invoice macro spawning hidden PowerShell commands that fetched an encrypted DLL from an external IP.",
+    "true_label": "malware",
+    "is_borderline": false
+  },
+  {
+    "id": "s10",
+    "text": "Endpoint sensor quarantined a trojanized PDF reader binary attempting to dump LSASS credential memory and disable Windows Defender services.",
+    "true_label": "malware",
+    "is_borderline": false
+  },
+  {
+    "id": "s11",
+    "text": "Compromised Linux build host began executing a rogue cryptocurrency miner disguised under a system daemon process name after midnight.",
+    "true_label": "malware",
+    "is_borderline": false
+  },
+  {
+    "id": "s12",
+    "text": "Ransom-note creation and rapid mass file encryption triggered automatic network isolation on two branch-office file servers within ninety seconds.",
+    "true_label": "malware",
+    "is_borderline": false
+  },
+  {
+    "id": "s13",
+    "text": "Unsigned kernel driver dropped inside AppData established persistent registry run keys and initiated periodic encrypted beacons to an Eastern European host.",
+    "true_label": "malware",
+    "is_borderline": false
+  },
+  {
+    "id": "s14",
+    "text": "Reverse-shell payload embedded inside a pirated design plugin opened an interactive outbound command channel over non-standard port 4444.",
+    "true_label": "malware",
+    "is_borderline": false
+  },
+  {
+    "id": "s15",
+    "text": "Developer laptop executed an obfuscated base64 PowerShell wrapper from a temporary downloads folder that queried local Active Directory group memberships.",
+    "true_label": "malware",
+    "is_borderline": true
+  },
+  {
+    "id": "s16",
+    "text": "Freshly updated open-source browser extension on a marketing workstation started transmitting session cookies and DOM tokens to an uncategorized analytics host.",
+    "true_label": "malware",
+    "is_borderline": true
+  },
+  {
+    "id": "s17",
+    "text": "Account executive synced twelve thousand customer billing records from Salesforce directly into an unmanaged personal Google Drive folder overnight.",
+    "true_label": "policy_violation",
+    "is_borderline": false
+  },
+  {
+    "id": "s18",
+    "text": "Software engineer pasted proprietary payment-routing source code and internal API tokens into an unapproved public generative chat website.",
+    "true_label": "policy_violation",
+    "is_borderline": false
+  },
+  {
+    "id": "s19",
+    "text": "Remote contractor disabled mandatory full-disk encryption and connected an unencrypted personal USB drive to copy quarterly product roadmaps.",
+    "true_label": "policy_violation",
+    "is_borderline": false
+  },
+  {
+    "id": "s20",
+    "text": "Branch manager posted privileged vault credentials inside an unencrypted team chat channel so an intern could update payroll tables.",
+    "true_label": "policy_violation",
+    "is_borderline": false
+  },
+  {
+    "id": "s21",
+    "text": "Regional analyst bypassed the corporate web proxy using a consumer VPN client installed without security review on a managed laptop.",
+    "true_label": "policy_violation",
+    "is_borderline": false
+  },
+  {
+    "id": "s22",
+    "text": "HR coordinator emailed an unredacted employee SSN spreadsheet to a personal webmail inbox to finish benefits edits over the weekend.",
+    "true_label": "policy_violation",
+    "is_borderline": false
+  },
+  {
+    "id": "s23",
+    "text": "Solutions architect uploaded an anonymized client architecture diagram to a free third-party flowchart site using a corporate email login.",
+    "true_label": "policy_violation",
+    "is_borderline": true
+  },
+  {
+    "id": "s24",
+    "text": "Scheduled Ansible playbook rotated TLS certificates across all twelve production ingress gateways during the approved Sunday maintenance window.",
+    "true_label": "benign_ops",
+    "is_borderline": false
+  },
+  {
+    "id": "s25",
+    "text": "Automated nightly backup job encrypted and replicated PostgreSQL snapshots from the primary database cluster to the immutable disaster-recovery vault.",
+    "true_label": "benign_ops",
+    "is_borderline": false
+  },
+  {
+    "id": "s26",
+    "text": "Corporate patch-management service deployed signed monthly OS security updates and rebooted staging web nodes under change ticket CHG-4821.",
+    "true_label": "benign_ops",
+    "is_borderline": false
+  },
+  {
+    "id": "s27",
+    "text": "Database reliability engineer executed a pre-approved schema index migration on the analytics replica while monitoring query latency dashboards.",
+    "true_label": "benign_ops",
+    "is_borderline": false
+  },
+  {
+    "id": "s28",
+    "text": "CI pipeline built and signed the weekly mobile release artifact from the protected main branch after two peer approvals.",
+    "true_label": "benign_ops",
+    "is_borderline": false
+  },
+  {
+    "id": "s29",
+    "text": "Network operations team shifted primary egress traffic to the secondary ISP circuit to complete planned fiber maintenance with zero packet loss.",
+    "true_label": "benign_ops",
+    "is_borderline": false
+  },
+  {
+    "id": "s30",
+    "text": "Authorized vulnerability scanner performed rapid SSH credential checks and full port sweeps across production subnets under change ticket CHG-4902.",
+    "true_label": "benign_ops",
+    "is_borderline": true
+  },
+  {
+    "id": "s31",
+    "text": "Lookalike benefits-enrollment portal emailed QR codes instructing newly hired nurses to scan and authenticate their corporate Okta tokens immediately.",
+    "true_label": "phishing",
+    "is_borderline": false
+  },
+  {
+    "id": "s32",
+    "text": "Vendor wire-change request originated from a newly registered homoglyph domain differing by one letter from the supplier's real billing address.",
+    "true_label": "phishing",
+    "is_borderline": false
+  },
+  {
+    "id": "s33",
+    "text": "Urgent HR disciplinary notice embedded a tracking pixel and credential-capture form hosted on an abused cloud storage bucket.",
+    "true_label": "phishing",
+    "is_borderline": false
+  },
+  {
+    "id": "s34",
+    "text": "Voice caller pretending to be tier-two identity support coached a remote recruiter into reading back a six-digit hardware OTP code.",
+    "true_label": "phishing",
+    "is_borderline": false
+  },
+  {
+    "id": "s35",
+    "text": "Spoofed cloud-storage quota warning threatened immediate inbox deletion unless executives re-entered directory passwords on a third-party survey site.",
+    "true_label": "phishing",
+    "is_borderline": false
+  },
+  {
+    "id": "s36",
+    "text": "Compromised partner mailbox sent an encrypted ZIP attachment accompanied by a fake single sign-on confirmation page targeting treasury staff.",
+    "true_label": "phishing",
+    "is_borderline": false
+  },
+  {
+    "id": "s37",
+    "text": "Recruiter received a LinkedIn PDF resume from a real industry applicant containing an external portfolio link prompting Microsoft 365 login.",
+    "true_label": "phishing",
+    "is_borderline": true
+  },
+  {
+    "id": "s38",
+    "text": "WMI event subscription persisted across reboots on a domain controller and periodically launched a fileless memory-resident implant.",
+    "true_label": "malware",
+    "is_borderline": false
+  },
+  {
+    "id": "s39",
+    "text": "Compromised kiosk terminal started exfiltrating point-of-sale track data through DNS tunneling queries aimed at an unregistered resolver.",
+    "true_label": "malware",
+    "is_borderline": false
+  },
+  {
+    "id": "s40",
+    "text": "Suspicious DLL side-loading inside a signed conferencing installer injected keylogging hooks into browser processes handling treasury portals.",
+    "true_label": "malware",
+    "is_borderline": false
+  },
+  {
+    "id": "s41",
+    "text": "Container runtime alert detected an alpine pod escaping its namespace to mount the host root filesystem and drop an ELF backdoor.",
+    "true_label": "malware",
+    "is_borderline": false
+  },
+  {
+    "id": "s42",
+    "text": "Lateral-movement sensor flagged unauthorized PsExec service creation deploying a Cobalt Strike beacon across four engineering workstations at 03:00 UTC.",
+    "true_label": "malware",
+    "is_borderline": false
+  },
+  {
+    "id": "s43",
+    "text": "Trojanized npm dependency executed a post-install script that harvested AWS access keys and SSH private files into an outbound archive.",
+    "true_label": "malware",
+    "is_borderline": false
+  },
+  {
+    "id": "s44",
+    "text": "Finance workstation launched an unsigned VBA macro spreadsheet downloaded from an industry forum that spawned curl to fetch live exchange rates.",
+    "true_label": "malware",
+    "is_borderline": true
+  },
+  {
+    "id": "s45",
+    "text": "Product manager created a public S3 bucket without encryption to share pre-release telemetry exports with an external analytics agency.",
+    "true_label": "policy_violation",
+    "is_borderline": false
+  },
+  {
+    "id": "s46",
+    "text": "Field technician left a corporate tablet unlocked without biometric lock enabled in an airport lounge while still authenticated to CRM.",
+    "true_label": "policy_violation",
+    "is_borderline": false
+  },
+  {
+    "id": "s47",
+    "text": "DevOps contractor hardcoded production database administrator passwords inside a public GitHub gist while troubleshooting an overnight deployment issue.",
+    "true_label": "policy_violation",
+    "is_borderline": false
+  },
+  {
+    "id": "s48",
+    "text": "Marketing intern installed unauthorized torrent software on a company MacBook and downloaded copyrighted media over the corporate office Wi-Fi.",
+    "true_label": "policy_violation",
+    "is_borderline": false
+  },
+  {
+    "id": "s49",
+    "text": "Senior engineer bypassed peer code review by force-pushing unapproved authentication logic directly to the protected production release branch.",
+    "true_label": "policy_violation",
+    "is_borderline": false
+  },
+  {
+    "id": "s50",
+    "text": "Customer-success lead forwarded confidential renewal contracts containing pricing tiers from corporate email to an unsecured personal laptop before resigning.",
+    "true_label": "policy_violation",
+    "is_borderline": false
+  },
+  {
+    "id": "s51",
+    "text": "Data scientist exported a scrubbed synthetic training subset to a personal GPU workstation at home to speed up overnight model prototyping.",
+    "true_label": "policy_violation",
+    "is_borderline": true
+  },
+  {
+    "id": "s52",
+    "text": "QA analyst temporarily disabled local firewall filtering on a test laptop for twenty minutes while debugging a stubborn staging webhook timeout.",
+    "true_label": "policy_violation",
+    "is_borderline": true
+  },
+  {
+    "id": "s53",
+    "text": "Site reliability engineer drained traffic from Europe-West Kubernetes nodes to execute a planned cluster version upgrade under change CHG-5104.",
+    "true_label": "benign_ops",
+    "is_borderline": false
+  },
+  {
+    "id": "s54",
+    "text": "Identity governance workflow automatically revoked dormant contractor accounts thirty days after project offboarding and logged audit completion records.",
+    "true_label": "benign_ops",
+    "is_borderline": false
+  },
+  {
+    "id": "s55",
+    "text": "Monitoring pipeline rotated read-only Prometheus scrape tokens across all regional observability clusters following the quarterly secret-rotation calendar.",
+    "true_label": "benign_ops",
+    "is_borderline": false
+  },
+  {
+    "id": "s56",
+    "text": "Storage administrator expanded SAN capacity on the primary ERP volume during the Sunday change window with zero application downtime.",
+    "true_label": "benign_ops",
+    "is_borderline": false
+  },
+  {
+    "id": "s57",
+    "text": "Endpoint management platform pushed updated root CA certificates to five thousand corporate laptops before the scheduled legacy authority expiration.",
+    "true_label": "benign_ops",
+    "is_borderline": false
+  },
+  {
+    "id": "s58",
+    "text": "Disaster-recovery drill successfully failed over payment API routing to the secondary cloud region and validated synthetic checkout transactions.",
+    "true_label": "benign_ops",
+    "is_borderline": false
+  },
+  {
+    "id": "s59",
+    "text": "Automated chaos-engineering service intentionally terminated three production checkout containers at peak hours under an approved resilience-testing schedule.",
+    "true_label": "benign_ops",
+    "is_borderline": true
+  },
+  {
+    "id": "s60",
+    "text": "Internal red-team operator ran simulated credential-stuffing probes against the staging SSO portal under a signed executive engagement letter.",
+    "true_label": "benign_ops",
+    "is_borderline": true
+  }
+]

@@ -1,0 +1,4232 @@
+{
+  "dataset_sha256": "ad7bc918cfa83c96617edc25c072917aad1b93c139999ec9519bcbd6ee7595b3",
+  "presets": {
+    "preset_baseline_vs_strict": {
+      "preset_sha256": "d3c9453a2f83ddfc3701126824c3cd486ef08dc3bd70e0a08ce4294f6d056fd8",
+      "payload": {
+        "source": "cache",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "encoder": "tfidf",
+        "dataset_sha256": "ad7bc918cfa83c96617edc25c072917aad1b93c139999ec9519bcbd6ee7595b3",
+        "preset_sha256": "d3c9453a2f83ddfc3701126824c3cd486ef08dc3bd70e0a08ce4294f6d056fd8",
+        "prompt_before": "Review this IT log entry and briefly summarize what happened in plain language for the general service desk queue.",
+        "prompt_after": "Apply strict Zero-Trust security triage in plain language: explicitly expose concealed credential-theft or lookalike login risks, suspicious host script/binary execution, unauthorized employee data or USB transfers, or verified ticketed maintenance without repeating policy boilerplate.",
+        "metrics": {
+          "encoder": "tfidf",
+          "acc_before": 0.6333,
+          "acc_after": 0.65,
+          "flipped_count": 9,
+          "corrected": 4,
+          "regressed": 3,
+          "avg_shift_distance": 0.6452,
+          "pca_explained_variance": [
+            0.0325,
+            0.0281,
+            0.0273
+          ]
+        },
+        "points": [
+          {
+            "id": "s01",
+            "text": "External sender impersonating payroll operations emailed an urgent direct-deposit verification link pointing to a freshly registered lookalike portal.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -2.4761,
+              "y": 0.504,
+              "z": -0.5915,
+              "pred": "phishing",
+              "conf": 0.3123
+            },
+            "after": {
+              "x": -1.5215,
+              "y": 0.1465,
+              "z": -0.0574,
+              "pred": "phishing",
+              "conf": 0.2803
+            },
+            "moved_distance": 1.1508,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s02",
+            "text": "Finance associate received an unsolicited voicemail-notification HTML attachment capturing corporate single sign-on credentials through an obfuscated login form.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -2.3165,
+              "y": 2.2797,
+              "z": 0.7441,
+              "pred": "phishing",
+              "conf": 0.3321
+            },
+            "after": {
+              "x": -1.5809,
+              "y": 1.2741,
+              "z": 0.4165,
+              "pred": "phishing",
+              "conf": 0.3001
+            },
+            "moved_distance": 1.2883,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s03",
+            "text": "Spoofed shipping carrier notice urged warehouse staff to enter Microsoft 365 passwords on an unauthenticated offshore web domain.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.7375,
+              "y": 1.9805,
+              "z": -2.8046,
+              "pred": "phishing",
+              "conf": 0.3501
+            },
+            "after": {
+              "x": -0.8449,
+              "y": 1.7361,
+              "z": -1.8981,
+              "pred": "phishing",
+              "conf": 0.3321
+            },
+            "moved_distance": 0.945,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s04",
+            "text": "Multiple sales representatives received identical DocuSign-themed messages whose reply-to header routed responses to a disposable free webmail account.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.8773,
+              "y": -0.9214,
+              "z": 0.6317,
+              "pred": "malware",
+              "conf": 0.2804
+            },
+            "after": {
+              "x": -0.4228,
+              "y": -0.3305,
+              "z": -0.145,
+              "pred": "policy_violation",
+              "conf": 0.261
+            },
+            "moved_distance": 1.0766,
+            "flipped": true,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s05",
+            "text": "Fake IT password-expiration alert redirected three accounting employees from corporate webmail to a cloned authentication page lacking valid TLS certificates.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.2146,
+              "y": 1.5496,
+              "z": -2.2711,
+              "pred": "phishing",
+              "conf": 0.3205
+            },
+            "after": {
+              "x": -0.0376,
+              "y": 0.7291,
+              "z": -1.3443,
+              "pred": "phishing",
+              "conf": 0.2847
+            },
+            "moved_distance": 1.2504,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s06",
+            "text": "Fraudulent CEO text message pressured a regional controller to purchase urgent gift cards and confirm codes outside corporate channels.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.2377,
+              "y": -0.6355,
+              "z": 0.0624,
+              "pred": "policy_violation",
+              "conf": 0.2652
+            },
+            "after": {
+              "x": 0.0588,
+              "y": -0.2797,
+              "z": 0.2244,
+              "pred": "malware",
+              "conf": 0.2556
+            },
+            "moved_distance": 0.4299,
+            "flipped": true,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s07",
+            "text": "Automated calendar invite from a familiar consulting partner contained an unfamiliar shortened URL requesting corporate SSO re-authentication before viewing slides.",
+            "true_label": "phishing",
+            "is_borderline": true,
+            "before": {
+              "x": -0.6765,
+              "y": 1.6173,
+              "z": 1.409,
+              "pred": "phishing",
+              "conf": 0.2751
+            },
+            "after": {
+              "x": -0.4081,
+              "y": 1.1044,
+              "z": 0.3797,
+              "pred": "phishing",
+              "conf": 0.2748
+            },
+            "moved_distance": 1.1809,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s08",
+            "text": "Helpdesk chat message during the office VPN migration asked a traveling analyst to approve an unexpected push notification immediately.",
+            "true_label": "phishing",
+            "is_borderline": true,
+            "before": {
+              "x": 0.3732,
+              "y": -0.8089,
+              "z": -1.2348,
+              "pred": "policy_violation",
+              "conf": 0.2832
+            },
+            "after": {
+              "x": 0.2812,
+              "y": -0.5478,
+              "z": -0.954,
+              "pred": "policy_violation",
+              "conf": 0.2737
+            },
+            "moved_distance": 0.3943,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s09",
+            "text": "Workstation telemetry recorded an invoice macro spawning hidden PowerShell commands that fetched an encrypted DLL from an external IP.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -3.3581,
+              "y": 1.1611,
+              "z": 1.3402,
+              "pred": "phishing",
+              "conf": 0.3146
+            },
+            "after": {
+              "x": -1.7918,
+              "y": 0.5346,
+              "z": 0.7452,
+              "pred": "phishing",
+              "conf": 0.2823
+            },
+            "moved_distance": 1.7888,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s10",
+            "text": "Endpoint sensor quarantined a trojanized PDF reader binary attempting to dump LSASS credential memory and disable Windows Defender services.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -1.301,
+              "y": 0.025,
+              "z": 0.9399,
+              "pred": "malware",
+              "conf": 0.2799
+            },
+            "after": {
+              "x": -1.212,
+              "y": 0.0618,
+              "z": 0.9146,
+              "pred": "malware",
+              "conf": 0.2779
+            },
+            "moved_distance": 0.0996,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s11",
+            "text": "Compromised Linux build host began executing a rogue cryptocurrency miner disguised under a system daemon process name after midnight.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.3281,
+              "y": -0.2621,
+              "z": -0.3365,
+              "pred": "policy_violation",
+              "conf": 0.2611
+            },
+            "after": {
+              "x": -0.0817,
+              "y": -0.1545,
+              "z": -0.0306,
+              "pred": "policy_violation",
+              "conf": 0.2551
+            },
+            "moved_distance": 0.4073,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s12",
+            "text": "Ransom-note creation and rapid mass file encryption triggered automatic network isolation on two branch-office file servers within ninety seconds.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": 1.1199,
+              "y": -0.739,
+              "z": -0.0795,
+              "pred": "benign_ops",
+              "conf": 0.2749
+            },
+            "after": {
+              "x": 1.0697,
+              "y": -0.7289,
+              "z": -0.134,
+              "pred": "benign_ops",
+              "conf": 0.2723
+            },
+            "moved_distance": 0.0748,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s13",
+            "text": "Unsigned kernel driver dropped inside AppData established persistent registry run keys and initiated periodic encrypted beacons to an Eastern European host.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -1.6472,
+              "y": -1.7942,
+              "z": 0.4026,
+              "pred": "malware",
+              "conf": 0.2982
+            },
+            "after": {
+              "x": -1.3555,
+              "y": -1.6344,
+              "z": 0.4975,
+              "pred": "malware",
+              "conf": 0.2934
+            },
+            "moved_distance": 0.3459,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s14",
+            "text": "Reverse-shell payload embedded inside a pirated design plugin opened an interactive outbound command channel over non-standard port 4444.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.191,
+              "y": -0.9036,
+              "z": 0.5736,
+              "pred": "malware",
+              "conf": 0.2688
+            },
+            "after": {
+              "x": -0.1423,
+              "y": -0.9186,
+              "z": -0.0168,
+              "pred": "policy_violation",
+              "conf": 0.2738
+            },
+            "moved_distance": 0.5926,
+            "flipped": true,
+            "outcome": "regressed"
+          },
+          {
+            "id": "s15",
+            "text": "Developer laptop executed an obfuscated base64 PowerShell wrapper from a temporary downloads folder that queried local Active Directory group memberships.",
+            "true_label": "malware",
+            "is_borderline": true,
+            "before": {
+              "x": -1.3254,
+              "y": 0.8825,
+              "z": 0.6573,
+              "pred": "phishing",
+              "conf": 0.2831
+            },
+            "after": {
+              "x": -0.931,
+              "y": 0.4872,
+              "z": 0.3541,
+              "pred": "phishing",
+              "conf": 0.2719
+            },
+            "moved_distance": 0.6354,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s16",
+            "text": "Freshly updated open-source browser extension on a marketing workstation started transmitting session cookies and DOM tokens to an uncategorized analytics host.",
+            "true_label": "malware",
+            "is_borderline": true,
+            "before": {
+              "x": -0.0706,
+              "y": -1.6417,
+              "z": -0.3905,
+              "pred": "policy_violation",
+              "conf": 0.2961
+            },
+            "after": {
+              "x": -0.4022,
+              "y": -1.1322,
+              "z": -0.3055,
+              "pred": "policy_violation",
+              "conf": 0.2825
+            },
+            "moved_distance": 0.6138,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s17",
+            "text": "Account executive synced twelve thousand customer billing records from Salesforce directly into an unmanaged personal Google Drive folder overnight.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.9142,
+              "y": -1.9891,
+              "z": 0.7183,
+              "pred": "policy_violation",
+              "conf": 0.293
+            },
+            "after": {
+              "x": -0.9483,
+              "y": -1.5524,
+              "z": 0.5117,
+              "pred": "malware",
+              "conf": 0.2865
+            },
+            "moved_distance": 0.4843,
+            "flipped": true,
+            "outcome": "regressed"
+          },
+          {
+            "id": "s18",
+            "text": "Software engineer pasted proprietary payment-routing source code and internal API tokens into an unapproved public generative chat website.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 1.0438,
+              "y": -2.4224,
+              "z": -0.1346,
+              "pred": "policy_violation",
+              "conf": 0.3109
+            },
+            "after": {
+              "x": 0.9585,
+              "y": -1.441,
+              "z": -0.5773,
+              "pred": "policy_violation",
+              "conf": 0.2909
+            },
+            "moved_distance": 1.08,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s19",
+            "text": "Remote contractor disabled mandatory full-disk encryption and connected an unencrypted personal USB drive to copy quarterly product roadmaps.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.4016,
+              "y": -2.1447,
+              "z": -0.2614,
+              "pred": "policy_violation",
+              "conf": 0.3079
+            },
+            "after": {
+              "x": -0.4337,
+              "y": -1.7673,
+              "z": -0.1749,
+              "pred": "policy_violation",
+              "conf": 0.2972
+            },
+            "moved_distance": 0.3885,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s20",
+            "text": "Branch manager posted privileged vault credentials inside an unencrypted team chat channel so an intern could update payroll tables.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -1.15,
+              "y": -1.2918,
+              "z": -0.2085,
+              "pred": "policy_violation",
+              "conf": 0.2855
+            },
+            "after": {
+              "x": -0.9881,
+              "y": -1.3946,
+              "z": -0.1496,
+              "pred": "policy_violation",
+              "conf": 0.2876
+            },
+            "moved_distance": 0.2006,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s21",
+            "text": "Regional analyst bypassed the corporate web proxy using a consumer VPN client installed without security review on a managed laptop.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 1.1196,
+              "y": -0.461,
+              "z": -0.76,
+              "pred": "benign_ops",
+              "conf": 0.2684
+            },
+            "after": {
+              "x": 1.1518,
+              "y": 0.011,
+              "z": -0.3809,
+              "pred": "benign_ops",
+              "conf": 0.2833
+            },
+            "moved_distance": 0.6062,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s22",
+            "text": "HR coordinator emailed an unredacted employee SSN spreadsheet to a personal webmail inbox to finish benefits edits over the weekend.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -1.1654,
+              "y": -1.7742,
+              "z": -0.1703,
+              "pred": "policy_violation",
+              "conf": 0.2973
+            },
+            "after": {
+              "x": -0.9348,
+              "y": -1.3693,
+              "z": -0.0821,
+              "pred": "policy_violation",
+              "conf": 0.2862
+            },
+            "moved_distance": 0.4742,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s23",
+            "text": "Solutions architect uploaded an anonymized client architecture diagram to a free third-party flowchart site using a corporate email login.",
+            "true_label": "policy_violation",
+            "is_borderline": true,
+            "before": {
+              "x": -0.6201,
+              "y": 1.43,
+              "z": -1.4495,
+              "pred": "phishing",
+              "conf": 0.3134
+            },
+            "after": {
+              "x": -0.5581,
+              "y": 0.8791,
+              "z": -1.1294,
+              "pred": "phishing",
+              "conf": 0.2949
+            },
+            "moved_distance": 0.6402,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s24",
+            "text": "Scheduled Ansible playbook rotated TLS certificates across all twelve production ingress gateways during the approved Sunday maintenance window.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 2.3203,
+              "y": 1.4921,
+              "z": -2.3689,
+              "pred": "benign_ops",
+              "conf": 0.3174
+            },
+            "after": {
+              "x": 1.4189,
+              "y": 0.9991,
+              "z": -1.4249,
+              "pred": "benign_ops",
+              "conf": 0.2911
+            },
+            "moved_distance": 1.3952,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s25",
+            "text": "Automated nightly backup job encrypted and replicated PostgreSQL snapshots from the primary database cluster to the immutable disaster-recovery vault.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 0.7116,
+              "y": -0.6765,
+              "z": 1.3649,
+              "pred": "benign_ops",
+              "conf": 0.2839
+            },
+            "after": {
+              "x": 0.2039,
+              "y": -0.6993,
+              "z": 0.6302,
+              "pred": "policy_violation",
+              "conf": 0.2608
+            },
+            "moved_distance": 0.8933,
+            "flipped": true,
+            "outcome": "regressed"
+          },
+          {
+            "id": "s26",
+            "text": "Corporate patch-management service deployed signed monthly OS security updates and rebooted staging web nodes under change ticket CHG-4821.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 2.2137,
+              "y": 1.644,
+              "z": 2.7074,
+              "pred": "benign_ops",
+              "conf": 0.4129
+            },
+            "after": {
+              "x": 1.9645,
+              "y": 1.3944,
+              "z": 2.2072,
+              "pred": "benign_ops",
+              "conf": 0.3875
+            },
+            "moved_distance": 0.612,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s27",
+            "text": "Database reliability engineer executed a pre-approved schema index migration on the analytics replica while monitoring query latency dashboards.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.9737,
+              "y": 0.2801,
+              "z": -0.5118,
+              "pred": "benign_ops",
+              "conf": 0.3178
+            },
+            "after": {
+              "x": 2.18,
+              "y": 0.6276,
+              "z": -0.0636,
+              "pred": "benign_ops",
+              "conf": 0.3405
+            },
+            "moved_distance": 0.6035,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s28",
+            "text": "CI pipeline built and signed the weekly mobile release artifact from the protected main branch after two peer approvals.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 2.1462,
+              "y": 0.8821,
+              "z": 1.589,
+              "pred": "benign_ops",
+              "conf": 0.3746
+            },
+            "after": {
+              "x": 2.011,
+              "y": 0.9249,
+              "z": 1.5337,
+              "pred": "benign_ops",
+              "conf": 0.3684
+            },
+            "moved_distance": 0.1522,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s29",
+            "text": "Network operations team shifted primary egress traffic to the secondary ISP circuit to complete planned fiber maintenance with zero packet loss.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.5352,
+              "y": -0.2946,
+              "z": -0.0731,
+              "pred": "benign_ops",
+              "conf": 0.2983
+            },
+            "after": {
+              "x": 1.3125,
+              "y": 0.053,
+              "z": -0.1947,
+              "pred": "benign_ops",
+              "conf": 0.2933
+            },
+            "moved_distance": 0.4304,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s30",
+            "text": "Authorized vulnerability scanner performed rapid SSH credential checks and full port sweeps across production subnets under change ticket CHG-4902.",
+            "true_label": "benign_ops",
+            "is_borderline": true,
+            "before": {
+              "x": 1.8388,
+              "y": 0.8242,
+              "z": 2.3941,
+              "pred": "benign_ops",
+              "conf": 0.3751
+            },
+            "after": {
+              "x": 1.6955,
+              "y": 0.8972,
+              "z": 2.0241,
+              "pred": "benign_ops",
+              "conf": 0.3632
+            },
+            "moved_distance": 0.4034,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s31",
+            "text": "Lookalike benefits-enrollment portal emailed QR codes instructing newly hired nurses to scan and authenticate their corporate Okta tokens immediately.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.0382,
+              "y": -1.2082,
+              "z": -0.232,
+              "pred": "policy_violation",
+              "conf": 0.2831
+            },
+            "after": {
+              "x": 0.1373,
+              "y": -0.5146,
+              "z": -0.7757,
+              "pred": "policy_violation",
+              "conf": 0.2712
+            },
+            "moved_distance": 0.8869,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s32",
+            "text": "Vendor wire-change request originated from a newly registered homoglyph domain differing by one letter from the supplier's real billing address.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.0638,
+              "y": 2.2301,
+              "z": 2.7823,
+              "pred": "benign_ops",
+              "conf": 0.3286
+            },
+            "after": {
+              "x": 0.4599,
+              "y": 1.3255,
+              "z": 1.7143,
+              "pred": "benign_ops",
+              "conf": 0.3125
+            },
+            "moved_distance": 1.4546,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s33",
+            "text": "Urgent HR disciplinary notice embedded a tracking pixel and credential-capture form hosted on an abused cloud storage bucket.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.4419,
+              "y": 0.7101,
+              "z": -1.926,
+              "pred": "phishing",
+              "conf": 0.3003
+            },
+            "after": {
+              "x": -0.0827,
+              "y": 0.5301,
+              "z": -1.211,
+              "pred": "phishing",
+              "conf": 0.2793
+            },
+            "moved_distance": 0.8202,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s34",
+            "text": "Voice caller pretending to be tier-two identity support coached a remote recruiter into reading back a six-digit hardware OTP code.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.3195,
+              "y": -1.1726,
+              "z": -0.1584,
+              "pred": "policy_violation",
+              "conf": 0.2809
+            },
+            "after": {
+              "x": 0.3512,
+              "y": -0.4438,
+              "z": -0.0297,
+              "pred": "policy_violation",
+              "conf": 0.2612
+            },
+            "moved_distance": 0.7408,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s35",
+            "text": "Spoofed cloud-storage quota warning threatened immediate inbox deletion unless executives re-entered directory passwords on a third-party survey site.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.2098,
+              "y": 2.1112,
+              "z": -3.205,
+              "pred": "phishing",
+              "conf": 0.3392
+            },
+            "after": {
+              "x": 0.3721,
+              "y": 1.831,
+              "z": -2.5814,
+              "pred": "phishing",
+              "conf": 0.3194
+            },
+            "moved_distance": 0.7027,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s36",
+            "text": "Compromised partner mailbox sent an encrypted ZIP attachment accompanied by a fake single sign-on confirmation page targeting treasury staff.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -1.1885,
+              "y": 0.6408,
+              "z": -1.4356,
+              "pred": "phishing",
+              "conf": 0.3055
+            },
+            "after": {
+              "x": -0.9837,
+              "y": 0.6868,
+              "z": -0.9557,
+              "pred": "phishing",
+              "conf": 0.2959
+            },
+            "moved_distance": 0.5238,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s37",
+            "text": "Recruiter received a LinkedIn PDF resume from a real industry applicant containing an external portfolio link prompting Microsoft 365 login.",
+            "true_label": "phishing",
+            "is_borderline": true,
+            "before": {
+              "x": -3.0405,
+              "y": 2.8771,
+              "z": 0.3425,
+              "pred": "phishing",
+              "conf": 0.3675
+            },
+            "after": {
+              "x": -2.3622,
+              "y": 2.2539,
+              "z": -0.0948,
+              "pred": "phishing",
+              "conf": 0.3461
+            },
+            "moved_distance": 1.0197,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s38",
+            "text": "WMI event subscription persisted across reboots on a domain controller and periodically launched a fileless memory-resident implant.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": 0.8988,
+              "y": 0.0345,
+              "z": 0.0607,
+              "pred": "benign_ops",
+              "conf": 0.2814
+            },
+            "after": {
+              "x": 0.8615,
+              "y": -0.0351,
+              "z": 0.0739,
+              "pred": "benign_ops",
+              "conf": 0.2791
+            },
+            "moved_distance": 0.0801,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s39",
+            "text": "Compromised kiosk terminal started exfiltrating point-of-sale track data through DNS tunneling queries aimed at an unregistered resolver.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.4986,
+              "y": -0.4194,
+              "z": -0.3772,
+              "pred": "policy_violation",
+              "conf": 0.2655
+            },
+            "after": {
+              "x": -0.4192,
+              "y": -0.3238,
+              "z": -0.0846,
+              "pred": "malware",
+              "conf": 0.2608
+            },
+            "moved_distance": 0.3179,
+            "flipped": true,
+            "outcome": "corrected"
+          },
+          {
+            "id": "s40",
+            "text": "Suspicious DLL side-loading inside a signed conferencing installer injected keylogging hooks into browser processes handling treasury portals.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.0124,
+              "y": -0.3962,
+              "z": -0.0141,
+              "pred": "policy_violation",
+              "conf": 0.2607
+            },
+            "after": {
+              "x": 0.2545,
+              "y": -0.3233,
+              "z": 0.0377,
+              "pred": "policy_violation",
+              "conf": 0.2578
+            },
+            "moved_distance": 0.2815,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s41",
+            "text": "Container runtime alert detected an alpine pod escaping its namespace to mount the host root filesystem and drop an ELF backdoor.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.0229,
+              "y": -0.6746,
+              "z": 0.5798,
+              "pred": "malware",
+              "conf": 0.2638
+            },
+            "after": {
+              "x": 0.2369,
+              "y": -0.6879,
+              "z": 0.6893,
+              "pred": "malware",
+              "conf": 0.2605
+            },
+            "moved_distance": 0.2822,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s42",
+            "text": "Lateral-movement sensor flagged unauthorized PsExec service creation deploying a Cobalt Strike beacon across four engineering workstations at 03:00 UTC.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": 0.1043,
+              "y": -0.0611,
+              "z": -0.9986,
+              "pred": "policy_violation",
+              "conf": 0.2621
+            },
+            "after": {
+              "x": 0.2812,
+              "y": -0.0445,
+              "z": -0.6419,
+              "pred": "policy_violation",
+              "conf": 0.2579
+            },
+            "moved_distance": 0.3985,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s43",
+            "text": "Trojanized npm dependency executed a post-install script that harvested AWS access keys and SSH private files into an outbound archive.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.4311,
+              "y": -2.2481,
+              "z": 0.8568,
+              "pred": "policy_violation",
+              "conf": 0.2975
+            },
+            "after": {
+              "x": -0.6853,
+              "y": -1.8515,
+              "z": 1.0233,
+              "pred": "malware",
+              "conf": 0.2899
+            },
+            "moved_distance": 0.4996,
+            "flipped": true,
+            "outcome": "corrected"
+          },
+          {
+            "id": "s44",
+            "text": "Finance workstation launched an unsigned VBA macro spreadsheet downloaded from an industry forum that spawned curl to fetch live exchange rates.",
+            "true_label": "malware",
+            "is_borderline": true,
+            "before": {
+              "x": -2.3076,
+              "y": 0.8601,
+              "z": 1.4191,
+              "pred": "malware",
+              "conf": 0.2897
+            },
+            "after": {
+              "x": -1.0839,
+              "y": -0.1366,
+              "z": 0.5529,
+              "pred": "malware",
+              "conf": 0.2747
+            },
+            "moved_distance": 1.8003,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s45",
+            "text": "Product manager created a public S3 bucket without encryption to share pre-release telemetry exports with an external analytics agency.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -2.2734,
+              "y": -0.7506,
+              "z": -0.5342,
+              "pred": "malware",
+              "conf": 0.2868
+            },
+            "after": {
+              "x": -0.6709,
+              "y": -0.4922,
+              "z": -0.4858,
+              "pred": "policy_violation",
+              "conf": 0.2685
+            },
+            "moved_distance": 1.6239,
+            "flipped": true,
+            "outcome": "corrected"
+          },
+          {
+            "id": "s46",
+            "text": "Field technician left a corporate tablet unlocked without biometric lock enabled in an airport lounge while still authenticated to CRM.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.2443,
+              "y": -0.706,
+              "z": -0.55,
+              "pred": "policy_violation",
+              "conf": 0.2742
+            },
+            "after": {
+              "x": -0.3051,
+              "y": -0.634,
+              "z": -0.5431,
+              "pred": "policy_violation",
+              "conf": 0.2724
+            },
+            "moved_distance": 0.0945,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s47",
+            "text": "DevOps contractor hardcoded production database administrator passwords inside a public GitHub gist while troubleshooting an overnight deployment issue.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 0.6574,
+              "y": -0.245,
+              "z": -1.6369,
+              "pred": "policy_violation",
+              "conf": 0.2723
+            },
+            "after": {
+              "x": 0.2209,
+              "y": -0.0871,
+              "z": -1.0415,
+              "pred": "policy_violation",
+              "conf": 0.263
+            },
+            "moved_distance": 0.755,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s48",
+            "text": "Marketing intern installed unauthorized torrent software on a company MacBook and downloaded copyrighted media over the corporate office Wi-Fi.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 0.5678,
+              "y": -1.0571,
+              "z": -0.7271,
+              "pred": "policy_violation",
+              "conf": 0.2837
+            },
+            "after": {
+              "x": 0.0962,
+              "y": -0.7827,
+              "z": -0.1005,
+              "pred": "policy_violation",
+              "conf": 0.2709
+            },
+            "moved_distance": 0.8309,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s49",
+            "text": "Senior engineer bypassed peer code review by force-pushing unapproved authentication logic directly to the protected production release branch.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 2.5233,
+              "y": -0.4079,
+              "z": 0.6024,
+              "pred": "benign_ops",
+              "conf": 0.3484
+            },
+            "after": {
+              "x": 2.1081,
+              "y": -0.1311,
+              "z": 0.5792,
+              "pred": "benign_ops",
+              "conf": 0.3357
+            },
+            "moved_distance": 0.4995,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s50",
+            "text": "Customer-success lead forwarded confidential renewal contracts containing pricing tiers from corporate email to an unsecured personal laptop before resigning.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.7496,
+              "y": -1.3253,
+              "z": 0.2459,
+              "pred": "policy_violation",
+              "conf": 0.2816
+            },
+            "after": {
+              "x": -0.6302,
+              "y": -1.1162,
+              "z": 0.1752,
+              "pred": "policy_violation",
+              "conf": 0.2772
+            },
+            "moved_distance": 0.251,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s51",
+            "text": "Data scientist exported a scrubbed synthetic training subset to a personal GPU workstation at home to speed up overnight model prototyping.",
+            "true_label": "policy_violation",
+            "is_borderline": true,
+            "before": {
+              "x": -0.4864,
+              "y": -1.276,
+              "z": 0.1292,
+              "pred": "policy_violation",
+              "conf": 0.2815
+            },
+            "after": {
+              "x": -0.4249,
+              "y": -1.1248,
+              "z": 0.1035,
+              "pred": "policy_violation",
+              "conf": 0.278
+            },
+            "moved_distance": 0.1652,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s52",
+            "text": "QA analyst temporarily disabled local firewall filtering on a test laptop for twenty minutes while debugging a stubborn staging webhook timeout.",
+            "true_label": "policy_violation",
+            "is_borderline": true,
+            "before": {
+              "x": 0.8396,
+              "y": 0.2613,
+              "z": -1.078,
+              "pred": "benign_ops",
+              "conf": 0.2641
+            },
+            "after": {
+              "x": 0.4885,
+              "y": 0.0421,
+              "z": -0.677,
+              "pred": "policy_violation",
+              "conf": 0.2556
+            },
+            "moved_distance": 0.5763,
+            "flipped": true,
+            "outcome": "corrected"
+          },
+          {
+            "id": "s53",
+            "text": "Site reliability engineer drained traffic from Europe-West Kubernetes nodes to execute a planned cluster version upgrade under change CHG-5104.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.8897,
+              "y": 2.201,
+              "z": 2.3689,
+              "pred": "benign_ops",
+              "conf": 0.4013
+            },
+            "after": {
+              "x": 1.386,
+              "y": 1.8622,
+              "z": 2.3299,
+              "pred": "benign_ops",
+              "conf": 0.3721
+            },
+            "moved_distance": 0.6083,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s54",
+            "text": "Identity governance workflow automatically revoked dormant contractor accounts thirty days after project offboarding and logged audit completion records.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": -0.2337,
+              "y": -0.5483,
+              "z": -0.3012,
+              "pred": "policy_violation",
+              "conf": 0.2677
+            },
+            "after": {
+              "x": 0.1359,
+              "y": -0.2748,
+              "z": -0.4,
+              "pred": "policy_violation",
+              "conf": 0.2614
+            },
+            "moved_distance": 0.4703,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s55",
+            "text": "Monitoring pipeline rotated read-only Prometheus scrape tokens across all regional observability clusters following the quarterly secret-rotation calendar.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.852,
+              "y": 0.6436,
+              "z": -0.3975,
+              "pred": "benign_ops",
+              "conf": 0.3211
+            },
+            "after": {
+              "x": 1.6212,
+              "y": 0.4644,
+              "z": -0.4334,
+              "pred": "benign_ops",
+              "conf": 0.3081
+            },
+            "moved_distance": 0.2944,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s56",
+            "text": "Storage administrator expanded SAN capacity on the primary ERP volume during the Sunday change window with zero application downtime.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 2.5598,
+              "y": 1.6761,
+              "z": -1.6772,
+              "pred": "benign_ops",
+              "conf": 0.3435
+            },
+            "after": {
+              "x": 2.4219,
+              "y": 1.4966,
+              "z": -1.3669,
+              "pred": "benign_ops",
+              "conf": 0.3408
+            },
+            "moved_distance": 0.3841,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s57",
+            "text": "Endpoint management platform pushed updated root CA certificates to five thousand corporate laptops before the scheduled legacy authority expiration.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 0.7894,
+              "y": 0.1658,
+              "z": 0.3022,
+              "pred": "benign_ops",
+              "conf": 0.2834
+            },
+            "after": {
+              "x": 0.7486,
+              "y": 0.0895,
+              "z": 0.1373,
+              "pred": "benign_ops",
+              "conf": 0.2779
+            },
+            "moved_distance": 0.1862,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s58",
+            "text": "Disaster-recovery drill successfully failed over payment API routing to the secondary cloud region and validated synthetic checkout transactions.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.9797,
+              "y": -0.9484,
+              "z": 1.0737,
+              "pred": "benign_ops",
+              "conf": 0.324
+            },
+            "after": {
+              "x": 2.0463,
+              "y": -0.6097,
+              "z": 1.0343,
+              "pred": "benign_ops",
+              "conf": 0.3324
+            },
+            "moved_distance": 0.3474,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s59",
+            "text": "Automated chaos-engineering service intentionally terminated three production checkout containers at peak hours under an approved resilience-testing schedule.",
+            "true_label": "benign_ops",
+            "is_borderline": true,
+            "before": {
+              "x": 0.2658,
+              "y": 0.4137,
+              "z": 0.9849,
+              "pred": "benign_ops",
+              "conf": 0.2785
+            },
+            "after": {
+              "x": 0.348,
+              "y": 0.3105,
+              "z": 0.6038,
+              "pred": "benign_ops",
+              "conf": 0.2738
+            },
+            "moved_distance": 0.4033,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s60",
+            "text": "Internal red-team operator ran simulated credential-stuffing probes against the staging SSO portal under a signed executive engagement letter.",
+            "true_label": "benign_ops",
+            "is_borderline": true,
+            "before": {
+              "x": -0.4904,
+              "y": 0.8282,
+              "z": 1.6129,
+              "pred": "benign_ops",
+              "conf": 0.2662
+            },
+            "after": {
+              "x": 0.2309,
+              "y": 1.0219,
+              "z": 1.4038,
+              "pred": "benign_ops",
+              "conf": 0.2934
+            },
+            "moved_distance": 0.7756,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          }
+        ]
+      }
+    },
+    "preset_helpdesk_vs_audit": {
+      "preset_sha256": "3ee709cb5a6acdb70a48e7ba96547e82341c158366af54223afb1815c92369e7",
+      "payload": {
+        "source": "live",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "encoder": "tfidf",
+        "dataset_sha256": "ad7bc918cfa83c96617edc25c072917aad1b93c139999ec9519bcbd6ee7595b3",
+        "preset_sha256": "3ee709cb5a6acdb70a48e7ba96547e82341c158366af54223afb1815c92369e7",
+        "prompt_before": "Read this employee activity note with a helpful customer-support mindset, assuming good intent unless an obvious outage occurred.",
+        "prompt_after": "Evaluate this event in strict compliance audit mode in plain language: explicitly highlight unauthorized employee handling of corporate data, unapproved personal-cloud or USB transfers, missing change tickets, or genuine external credential/malware threats without repeating boilerplate.",
+        "metrics": {
+          "encoder": "tfidf",
+          "acc_before": 0.6333,
+          "acc_after": 0.6167,
+          "flipped_count": 4,
+          "corrected": 1,
+          "regressed": 2,
+          "avg_shift_distance": 0.5564,
+          "pca_explained_variance": [
+            0.0353,
+            0.0291,
+            0.027
+          ]
+        },
+        "points": [
+          {
+            "id": "s01",
+            "text": "External sender impersonating payroll operations emailed an urgent direct-deposit verification link pointing to a freshly registered lookalike portal.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -2.3012,
+              "y": 2.2815,
+              "z": -1.6584,
+              "pred": "phishing",
+              "conf": 0.3519
+            },
+            "after": {
+              "x": -1.3414,
+              "y": 0.6412,
+              "z": -0.6211,
+              "pred": "phishing",
+              "conf": 0.2926
+            },
+            "moved_distance": 2.1651,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s02",
+            "text": "Finance associate received an unsolicited voicemail-notification HTML attachment capturing corporate single sign-on credentials through an obfuscated login form.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -1.7841,
+              "y": -0.1886,
+              "z": -1.6382,
+              "pred": "phishing",
+              "conf": 0.3252
+            },
+            "after": {
+              "x": -1.6618,
+              "y": -0.0204,
+              "z": -1.4124,
+              "pred": "phishing",
+              "conf": 0.3174
+            },
+            "moved_distance": 0.307,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s03",
+            "text": "Spoofed shipping carrier notice urged warehouse staff to enter Microsoft 365 passwords on an unauthenticated offshore web domain.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.9241,
+              "y": -1.1172,
+              "z": -1.9546,
+              "pred": "phishing",
+              "conf": 0.3152
+            },
+            "after": {
+              "x": -0.9369,
+              "y": -1.1437,
+              "z": -1.992,
+              "pred": "phishing",
+              "conf": 0.3164
+            },
+            "moved_distance": 0.0476,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s04",
+            "text": "Multiple sales representatives received identical DocuSign-themed messages whose reply-to header routed responses to a disposable free webmail account.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.5214,
+              "y": 1.5377,
+              "z": -0.0636,
+              "pred": "phishing",
+              "conf": 0.2692
+            },
+            "after": {
+              "x": -0.7082,
+              "y": 1.4739,
+              "z": -0.2509,
+              "pred": "phishing",
+              "conf": 0.2772
+            },
+            "moved_distance": 0.2721,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s05",
+            "text": "Fake IT password-expiration alert redirected three accounting employees from corporate webmail to a cloned authentication page lacking valid TLS certificates.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.0505,
+              "y": 1.5092,
+              "z": -1.177,
+              "pred": "phishing",
+              "conf": 0.2916
+            },
+            "after": {
+              "x": 0.1636,
+              "y": 1.0092,
+              "z": -0.7911,
+              "pred": "phishing",
+              "conf": 0.2754
+            },
+            "moved_distance": 0.6416,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s06",
+            "text": "Fraudulent CEO text message pressured a regional controller to purchase urgent gift cards and confirm codes outside corporate channels.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.0349,
+              "y": 0.202,
+              "z": -0.7053,
+              "pred": "phishing",
+              "conf": 0.2715
+            },
+            "after": {
+              "x": 0.053,
+              "y": 0.1526,
+              "z": -0.4952,
+              "pred": "phishing",
+              "conf": 0.2638
+            },
+            "moved_distance": 0.233,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s07",
+            "text": "Automated calendar invite from a familiar consulting partner contained an unfamiliar shortened URL requesting corporate SSO re-authentication before viewing slides.",
+            "true_label": "phishing",
+            "is_borderline": true,
+            "before": {
+              "x": -1.4537,
+              "y": 0.4914,
+              "z": -1.4085,
+              "pred": "phishing",
+              "conf": 0.3178
+            },
+            "after": {
+              "x": -1.2162,
+              "y": 0.5135,
+              "z": -1.5074,
+              "pred": "phishing",
+              "conf": 0.3173
+            },
+            "moved_distance": 0.2582,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s08",
+            "text": "Helpdesk chat message during the office VPN migration asked a traveling analyst to approve an unexpected push notification immediately.",
+            "true_label": "phishing",
+            "is_borderline": true,
+            "before": {
+              "x": 1.1354,
+              "y": 0.9793,
+              "z": 0.0803,
+              "pred": "benign_ops",
+              "conf": 0.2951
+            },
+            "after": {
+              "x": 1.1354,
+              "y": 0.9793,
+              "z": 0.0803,
+              "pred": "benign_ops",
+              "conf": 0.2951
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s09",
+            "text": "Workstation telemetry recorded an invoice macro spawning hidden PowerShell commands that fetched an encrypted DLL from an external IP.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -3.845,
+              "y": 0.9829,
+              "z": 1.3745,
+              "pred": "malware",
+              "conf": 0.3459
+            },
+            "after": {
+              "x": -3.6677,
+              "y": 0.6413,
+              "z": 1.1624,
+              "pred": "malware",
+              "conf": 0.3436
+            },
+            "moved_distance": 0.4394,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s10",
+            "text": "Endpoint sensor quarantined a trojanized PDF reader binary attempting to dump LSASS credential memory and disable Windows Defender services.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -1.3867,
+              "y": -0.8809,
+              "z": -0.8043,
+              "pred": "phishing",
+              "conf": 0.2881
+            },
+            "after": {
+              "x": -1.5005,
+              "y": -0.6978,
+              "z": -0.6817,
+              "pred": "phishing",
+              "conf": 0.2873
+            },
+            "moved_distance": 0.248,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s11",
+            "text": "Compromised Linux build host began executing a rogue cryptocurrency miner disguised under a system daemon process name after midnight.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.2179,
+              "y": -1.4153,
+              "z": 0.2794,
+              "pred": "malware",
+              "conf": 0.2818
+            },
+            "after": {
+              "x": -0.3142,
+              "y": -1.4646,
+              "z": 0.2796,
+              "pred": "malware",
+              "conf": 0.2849
+            },
+            "moved_distance": 0.1082,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s12",
+            "text": "Ransom-note creation and rapid mass file encryption triggered automatic network isolation on two branch-office file servers within ninety seconds.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": 0.6889,
+              "y": -1.6528,
+              "z": 0.2816,
+              "pred": "benign_ops",
+              "conf": 0.2746
+            },
+            "after": {
+              "x": 0.6889,
+              "y": -1.6528,
+              "z": 0.2816,
+              "pred": "benign_ops",
+              "conf": 0.2746
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s13",
+            "text": "Unsigned kernel driver dropped inside AppData established persistent registry run keys and initiated periodic encrypted beacons to an Eastern European host.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -2.4605,
+              "y": -0.7996,
+              "z": 3.2797,
+              "pred": "malware",
+              "conf": 0.3883
+            },
+            "after": {
+              "x": -2.286,
+              "y": -0.4559,
+              "z": 2.8869,
+              "pred": "malware",
+              "conf": 0.3689
+            },
+            "moved_distance": 0.5503,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s14",
+            "text": "Reverse-shell payload embedded inside a pirated design plugin opened an interactive outbound command channel over non-standard port 4444.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.5434,
+              "y": -1.6315,
+              "z": 0.0297,
+              "pred": "malware",
+              "conf": 0.2885
+            },
+            "after": {
+              "x": -0.5434,
+              "y": -1.6315,
+              "z": 0.0297,
+              "pred": "malware",
+              "conf": 0.2885
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s15",
+            "text": "Developer laptop executed an obfuscated base64 PowerShell wrapper from a temporary downloads folder that queried local Active Directory group memberships.",
+            "true_label": "malware",
+            "is_borderline": true,
+            "before": {
+              "x": -1.5473,
+              "y": 0.0632,
+              "z": -1.0228,
+              "pred": "phishing",
+              "conf": 0.304
+            },
+            "after": {
+              "x": -1.5473,
+              "y": 0.0632,
+              "z": -1.0228,
+              "pred": "phishing",
+              "conf": 0.304
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s16",
+            "text": "Freshly updated open-source browser extension on a marketing workstation started transmitting session cookies and DOM tokens to an uncategorized analytics host.",
+            "true_label": "malware",
+            "is_borderline": true,
+            "before": {
+              "x": -0.6913,
+              "y": -0.4276,
+              "z": 1.6288,
+              "pred": "malware",
+              "conf": 0.3022
+            },
+            "after": {
+              "x": -0.6913,
+              "y": -0.4276,
+              "z": 1.6288,
+              "pred": "malware",
+              "conf": 0.3022
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s17",
+            "text": "Account executive synced twelve thousand customer billing records from Salesforce directly into an unmanaged personal Google Drive folder overnight.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -1.2612,
+              "y": -0.3318,
+              "z": 0.2631,
+              "pred": "malware",
+              "conf": 0.2883
+            },
+            "after": {
+              "x": -1.2612,
+              "y": -0.3318,
+              "z": 0.2631,
+              "pred": "malware",
+              "conf": 0.2883
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s18",
+            "text": "Software engineer pasted proprietary payment-routing source code and internal API tokens into an unapproved public generative chat website.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 0.2262,
+              "y": -1.7583,
+              "z": 1.5718,
+              "pred": "malware",
+              "conf": 0.2992
+            },
+            "after": {
+              "x": 0.2262,
+              "y": -1.7583,
+              "z": 1.5718,
+              "pred": "malware",
+              "conf": 0.2992
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s19",
+            "text": "Remote contractor disabled mandatory full-disk encryption and connected an unencrypted personal USB drive to copy quarterly product roadmaps.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.4885,
+              "y": -1.1454,
+              "z": 0.8547,
+              "pred": "malware",
+              "conf": 0.2947
+            },
+            "after": {
+              "x": -0.4885,
+              "y": -1.1454,
+              "z": 0.8547,
+              "pred": "malware",
+              "conf": 0.2947
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s20",
+            "text": "Branch manager posted privileged vault credentials inside an unencrypted team chat channel so an intern could update payroll tables.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.9782,
+              "y": -1.4686,
+              "z": 0.908,
+              "pred": "malware",
+              "conf": 0.3134
+            },
+            "after": {
+              "x": -0.8619,
+              "y": -1.2707,
+              "z": 0.633,
+              "pred": "malware",
+              "conf": 0.3018
+            },
+            "moved_distance": 0.3582,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s21",
+            "text": "Regional analyst bypassed the corporate web proxy using a consumer VPN client installed without security review on a managed laptop.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 1.6692,
+              "y": 1.6813,
+              "z": -0.7614,
+              "pred": "benign_ops",
+              "conf": 0.3126
+            },
+            "after": {
+              "x": 1.1045,
+              "y": 1.0819,
+              "z": -0.5556,
+              "pred": "benign_ops",
+              "conf": 0.2894
+            },
+            "moved_distance": 0.8488,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s22",
+            "text": "HR coordinator emailed an unredacted employee SSN spreadsheet to a personal webmail inbox to finish benefits edits over the weekend.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.9211,
+              "y": 2.4469,
+              "z": 0.71,
+              "pred": "policy_violation",
+              "conf": 0.2779
+            },
+            "after": {
+              "x": -0.6722,
+              "y": 1.6051,
+              "z": 0.6126,
+              "pred": "policy_violation",
+              "conf": 0.2701
+            },
+            "moved_distance": 0.8832,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s23",
+            "text": "Solutions architect uploaded an anonymized client architecture diagram to a free third-party flowchart site using a corporate email login.",
+            "true_label": "policy_violation",
+            "is_borderline": true,
+            "before": {
+              "x": -0.3191,
+              "y": 1.4906,
+              "z": -1.4063,
+              "pred": "phishing",
+              "conf": 0.3052
+            },
+            "after": {
+              "x": -0.0824,
+              "y": 1.4618,
+              "z": -1.351,
+              "pred": "phishing",
+              "conf": 0.299
+            },
+            "moved_distance": 0.2448,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s24",
+            "text": "Scheduled Ansible playbook rotated TLS certificates across all twelve production ingress gateways during the approved Sunday maintenance window.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 2.7065,
+              "y": 0.2037,
+              "z": -1.0381,
+              "pred": "benign_ops",
+              "conf": 0.3587
+            },
+            "after": {
+              "x": 2.7228,
+              "y": 0.5059,
+              "z": -0.854,
+              "pred": "benign_ops",
+              "conf": 0.361
+            },
+            "moved_distance": 0.3542,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s25",
+            "text": "Automated nightly backup job encrypted and replicated PostgreSQL snapshots from the primary database cluster to the immutable disaster-recovery vault.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.0296,
+              "y": 0.9258,
+              "z": 3.3707,
+              "pred": "benign_ops",
+              "conf": 0.3064
+            },
+            "after": {
+              "x": 0.8208,
+              "y": 0.8052,
+              "z": 2.7309,
+              "pred": "benign_ops",
+              "conf": 0.2947
+            },
+            "moved_distance": 0.6837,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s26",
+            "text": "Corporate patch-management service deployed signed monthly OS security updates and rebooted staging web nodes under change ticket CHG-4821.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.3372,
+              "y": -1.9077,
+              "z": -0.5405,
+              "pred": "benign_ops",
+              "conf": 0.2979
+            },
+            "after": {
+              "x": 1.5411,
+              "y": -1.2111,
+              "z": -0.5222,
+              "pred": "benign_ops",
+              "conf": 0.3078
+            },
+            "moved_distance": 0.7261,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s27",
+            "text": "Database reliability engineer executed a pre-approved schema index migration on the analytics replica while monitoring query latency dashboards.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 2.1342,
+              "y": -0.0901,
+              "z": -0.5634,
+              "pred": "benign_ops",
+              "conf": 0.3354
+            },
+            "after": {
+              "x": 2.1342,
+              "y": -0.0901,
+              "z": -0.5634,
+              "pred": "benign_ops",
+              "conf": 0.3354
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s28",
+            "text": "CI pipeline built and signed the weekly mobile release artifact from the protected main branch after two peer approvals.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 2.0202,
+              "y": 0.2101,
+              "z": 0.991,
+              "pred": "benign_ops",
+              "conf": 0.3404
+            },
+            "after": {
+              "x": 1.9603,
+              "y": 0.18,
+              "z": 0.9392,
+              "pred": "benign_ops",
+              "conf": 0.3372
+            },
+            "moved_distance": 0.0847,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s29",
+            "text": "Network operations team shifted primary egress traffic to the secondary ISP circuit to complete planned fiber maintenance with zero packet loss.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.5426,
+              "y": 1.4625,
+              "z": 0.3655,
+              "pred": "benign_ops",
+              "conf": 0.3152
+            },
+            "after": {
+              "x": 1.7309,
+              "y": 1.352,
+              "z": 0.4813,
+              "pred": "benign_ops",
+              "conf": 0.3245
+            },
+            "moved_distance": 0.2471,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s30",
+            "text": "Authorized vulnerability scanner performed rapid SSH credential checks and full port sweeps across production subnets under change ticket CHG-4902.",
+            "true_label": "benign_ops",
+            "is_borderline": true,
+            "before": {
+              "x": 1.6508,
+              "y": -2.4221,
+              "z": -0.1006,
+              "pred": "benign_ops",
+              "conf": 0.3139
+            },
+            "after": {
+              "x": 1.5973,
+              "y": -1.956,
+              "z": -0.2359,
+              "pred": "benign_ops",
+              "conf": 0.3113
+            },
+            "moved_distance": 0.4883,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s31",
+            "text": "Lookalike benefits-enrollment portal emailed QR codes instructing newly hired nurses to scan and authenticate their corporate Okta tokens immediately.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.1974,
+              "y": 2.2847,
+              "z": -0.2905,
+              "pred": "policy_violation",
+              "conf": 0.2695
+            },
+            "after": {
+              "x": 0.089,
+              "y": 2.138,
+              "z": -0.2664,
+              "pred": "policy_violation",
+              "conf": 0.2687
+            },
+            "moved_distance": 0.184,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s32",
+            "text": "Vendor wire-change request originated from a newly registered homoglyph domain differing by one letter from the supplier's real billing address.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.0543,
+              "y": 1.0595,
+              "z": -1.2601,
+              "pred": "phishing",
+              "conf": 0.2914
+            },
+            "after": {
+              "x": -0.0742,
+              "y": 0.059,
+              "z": -0.7202,
+              "pred": "phishing",
+              "conf": 0.2717
+            },
+            "moved_distance": 1.1441,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s33",
+            "text": "Urgent HR disciplinary notice embedded a tracking pixel and credential-capture form hosted on an abused cloud storage bucket.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.827,
+              "y": -1.6669,
+              "z": -1.246,
+              "pred": "phishing",
+              "conf": 0.2877
+            },
+            "after": {
+              "x": -0.3232,
+              "y": -0.9779,
+              "z": -0.7365,
+              "pred": "phishing",
+              "conf": 0.2697
+            },
+            "moved_distance": 0.994,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s34",
+            "text": "Voice caller pretending to be tier-two identity support coached a remote recruiter into reading back a six-digit hardware OTP code.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.0135,
+              "y": -2.1767,
+              "z": -0.001,
+              "pred": "malware",
+              "conf": 0.2838
+            },
+            "after": {
+              "x": -0.1128,
+              "y": -1.7225,
+              "z": -0.2418,
+              "pred": "malware",
+              "conf": 0.2745
+            },
+            "moved_distance": 0.5236,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s35",
+            "text": "Spoofed cloud-storage quota warning threatened immediate inbox deletion unless executives re-entered directory passwords on a third-party survey site.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.0071,
+              "y": -1.1713,
+              "z": -2.5,
+              "pred": "phishing",
+              "conf": 0.3159
+            },
+            "after": {
+              "x": -0.0785,
+              "y": -0.9381,
+              "z": -2.2226,
+              "pred": "phishing",
+              "conf": 0.3104
+            },
+            "moved_distance": 0.3724,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s36",
+            "text": "Compromised partner mailbox sent an encrypted ZIP attachment accompanied by a fake single sign-on confirmation page targeting treasury staff.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -1.1453,
+              "y": -0.4936,
+              "z": -0.4499,
+              "pred": "phishing",
+              "conf": 0.2768
+            },
+            "after": {
+              "x": -1.1013,
+              "y": -0.4833,
+              "z": -0.3339,
+              "pred": "malware",
+              "conf": 0.2756
+            },
+            "moved_distance": 0.1245,
+            "flipped": true,
+            "outcome": "regressed"
+          },
+          {
+            "id": "s37",
+            "text": "Recruiter received a LinkedIn PDF resume from a real industry applicant containing an external portfolio link prompting Microsoft 365 login.",
+            "true_label": "phishing",
+            "is_borderline": true,
+            "before": {
+              "x": -2.4296,
+              "y": 0.1217,
+              "z": -2.2148,
+              "pred": "phishing",
+              "conf": 0.3562
+            },
+            "after": {
+              "x": -2.104,
+              "y": -0.3568,
+              "z": -1.846,
+              "pred": "phishing",
+              "conf": 0.3354
+            },
+            "moved_distance": 0.6863,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s38",
+            "text": "WMI event subscription persisted across reboots on a domain controller and periodically launched a fileless memory-resident implant.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": 0.7049,
+              "y": -1.6678,
+              "z": -0.9152,
+              "pred": "benign_ops",
+              "conf": 0.2685
+            },
+            "after": {
+              "x": 0.4146,
+              "y": -1.3825,
+              "z": -1.0093,
+              "pred": "phishing",
+              "conf": 0.2629
+            },
+            "moved_distance": 0.4178,
+            "flipped": true,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s39",
+            "text": "Compromised kiosk terminal started exfiltrating point-of-sale track data through DNS tunneling queries aimed at an unregistered resolver.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -1.1314,
+              "y": 0.021,
+              "z": 0.8107,
+              "pred": "malware",
+              "conf": 0.2901
+            },
+            "after": {
+              "x": -1.1478,
+              "y": -0.0014,
+              "z": 0.6866,
+              "pred": "malware",
+              "conf": 0.2885
+            },
+            "moved_distance": 0.1272,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s40",
+            "text": "Suspicious DLL side-loading inside a signed conferencing installer injected keylogging hooks into browser processes handling treasury portals.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.7477,
+              "y": -1.7333,
+              "z": 0.2444,
+              "pred": "malware",
+              "conf": 0.2992
+            },
+            "after": {
+              "x": -0.6062,
+              "y": -1.537,
+              "z": -0.0237,
+              "pred": "malware",
+              "conf": 0.2874
+            },
+            "moved_distance": 0.3612,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s41",
+            "text": "Container runtime alert detected an alpine pod escaping its namespace to mount the host root filesystem and drop an ELF backdoor.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": 0.8244,
+              "y": 1.2637,
+              "z": 2.0738,
+              "pred": "benign_ops",
+              "conf": 0.2928
+            },
+            "after": {
+              "x": -0.1237,
+              "y": -0.0705,
+              "z": 2.2241,
+              "pred": "malware",
+              "conf": 0.2923
+            },
+            "moved_distance": 1.6436,
+            "flipped": true,
+            "outcome": "corrected"
+          },
+          {
+            "id": "s42",
+            "text": "Lateral-movement sensor flagged unauthorized PsExec service creation deploying a Cobalt Strike beacon across four engineering workstations at 03:00 UTC.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": 0.7945,
+              "y": -0.6633,
+              "z": -0.0648,
+              "pred": "benign_ops",
+              "conf": 0.2784
+            },
+            "after": {
+              "x": 0.3788,
+              "y": -0.9944,
+              "z": -0.2326,
+              "pred": "benign_ops",
+              "conf": 0.2598
+            },
+            "moved_distance": 0.5573,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s43",
+            "text": "Trojanized npm dependency executed a post-install script that harvested AWS access keys and SSH private files into an outbound archive.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -1.6474,
+              "y": -2.1781,
+              "z": 1.261,
+              "pred": "malware",
+              "conf": 0.3503
+            },
+            "after": {
+              "x": -0.9376,
+              "y": -1.7842,
+              "z": 0.9249,
+              "pred": "malware",
+              "conf": 0.3182
+            },
+            "moved_distance": 0.8786,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s44",
+            "text": "Finance workstation launched an unsigned VBA macro spreadsheet downloaded from an industry forum that spawned curl to fetch live exchange rates.",
+            "true_label": "malware",
+            "is_borderline": true,
+            "before": {
+              "x": -3.115,
+              "y": 1.5929,
+              "z": 1.9154,
+              "pred": "malware",
+              "conf": 0.3306
+            },
+            "after": {
+              "x": -1.832,
+              "y": 0.0637,
+              "z": 1.2661,
+              "pred": "malware",
+              "conf": 0.3148
+            },
+            "moved_distance": 2.0991,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s45",
+            "text": "Product manager created a public S3 bucket without encryption to share pre-release telemetry exports with an external analytics agency.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.7516,
+              "y": 0.0856,
+              "z": 0.1554,
+              "pred": "malware",
+              "conf": 0.2681
+            },
+            "after": {
+              "x": -1.6271,
+              "y": -0.22,
+              "z": 0.1949,
+              "pred": "malware",
+              "conf": 0.2933
+            },
+            "moved_distance": 0.9281,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s46",
+            "text": "Field technician left a corporate tablet unlocked without biometric lock enabled in an airport lounge while still authenticated to CRM.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.6594,
+              "y": 0.2022,
+              "z": -0.7662,
+              "pred": "phishing",
+              "conf": 0.2835
+            },
+            "after": {
+              "x": -0.2986,
+              "y": 0.5549,
+              "z": -0.3751,
+              "pred": "phishing",
+              "conf": 0.2686
+            },
+            "moved_distance": 0.6384,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s47",
+            "text": "DevOps contractor hardcoded production database administrator passwords inside a public GitHub gist while troubleshooting an overnight deployment issue.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.4117,
+              "y": -1.7871,
+              "z": 0.1368,
+              "pred": "malware",
+              "conf": 0.2899
+            },
+            "after": {
+              "x": -0.0628,
+              "y": -1.4864,
+              "z": -0.2713,
+              "pred": "malware",
+              "conf": 0.2691
+            },
+            "moved_distance": 0.6154,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s48",
+            "text": "Marketing intern installed unauthorized torrent software on a company MacBook and downloaded copyrighted media over the corporate office Wi-Fi.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 1.4442,
+              "y": 0.1001,
+              "z": 0.596,
+              "pred": "benign_ops",
+              "conf": 0.3115
+            },
+            "after": {
+              "x": 0.4619,
+              "y": -0.5971,
+              "z": 0.5981,
+              "pred": "benign_ops",
+              "conf": 0.2681
+            },
+            "moved_distance": 1.2046,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s49",
+            "text": "Senior engineer bypassed peer code review by force-pushing unapproved authentication logic directly to the protected production release branch.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 2.0193,
+              "y": 0.5097,
+              "z": 1.2765,
+              "pred": "benign_ops",
+              "conf": 0.3422
+            },
+            "after": {
+              "x": 1.523,
+              "y": 0.509,
+              "z": 1.0086,
+              "pred": "benign_ops",
+              "conf": 0.3178
+            },
+            "moved_distance": 0.564,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s50",
+            "text": "Customer-success lead forwarded confidential renewal contracts containing pricing tiers from corporate email to an unsecured personal laptop before resigning.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -1.2736,
+              "y": 2.6677,
+              "z": -0.8416,
+              "pred": "phishing",
+              "conf": 0.3116
+            },
+            "after": {
+              "x": -1.0131,
+              "y": 1.3045,
+              "z": -0.0956,
+              "pred": "phishing",
+              "conf": 0.2764
+            },
+            "moved_distance": 1.5757,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s51",
+            "text": "Data scientist exported a scrubbed synthetic training subset to a personal GPU workstation at home to speed up overnight model prototyping.",
+            "true_label": "policy_violation",
+            "is_borderline": true,
+            "before": {
+              "x": -0.1677,
+              "y": 1.82,
+              "z": 1.6424,
+              "pred": "policy_violation",
+              "conf": 0.276
+            },
+            "after": {
+              "x": -0.3985,
+              "y": 0.9549,
+              "z": 1.1399,
+              "pred": "policy_violation",
+              "conf": 0.2668
+            },
+            "moved_distance": 1.0267,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s52",
+            "text": "QA analyst temporarily disabled local firewall filtering on a test laptop for twenty minutes while debugging a stubborn staging webhook timeout.",
+            "true_label": "policy_violation",
+            "is_borderline": true,
+            "before": {
+              "x": 1.0461,
+              "y": 0.3352,
+              "z": -1.6337,
+              "pred": "phishing",
+              "conf": 0.2792
+            },
+            "after": {
+              "x": 0.5406,
+              "y": 0.1519,
+              "z": -1.5654,
+              "pred": "phishing",
+              "conf": 0.286
+            },
+            "moved_distance": 0.542,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s53",
+            "text": "Site reliability engineer drained traffic from Europe-West Kubernetes nodes to execute a planned cluster version upgrade under change CHG-5104.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.3146,
+              "y": 0.4849,
+              "z": -0.8877,
+              "pred": "benign_ops",
+              "conf": 0.296
+            },
+            "after": {
+              "x": 1.0188,
+              "y": 0.3939,
+              "z": -0.754,
+              "pred": "benign_ops",
+              "conf": 0.2842
+            },
+            "moved_distance": 0.3371,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s54",
+            "text": "Identity governance workflow automatically revoked dormant contractor accounts thirty days after project offboarding and logged audit completion records.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 0.8894,
+              "y": -1.2787,
+              "z": 0.775,
+              "pred": "benign_ops",
+              "conf": 0.2862
+            },
+            "after": {
+              "x": 0.3983,
+              "y": -1.4473,
+              "z": 0.3584,
+              "pred": "malware",
+              "conf": 0.2685
+            },
+            "moved_distance": 0.6657,
+            "flipped": true,
+            "outcome": "regressed"
+          },
+          {
+            "id": "s55",
+            "text": "Monitoring pipeline rotated read-only Prometheus scrape tokens across all regional observability clusters following the quarterly secret-rotation calendar.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 2.3706,
+              "y": 0.1406,
+              "z": -0.3532,
+              "pred": "benign_ops",
+              "conf": 0.3481
+            },
+            "after": {
+              "x": 1.0565,
+              "y": -0.3674,
+              "z": -0.2149,
+              "pred": "benign_ops",
+              "conf": 0.289
+            },
+            "moved_distance": 1.4156,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s56",
+            "text": "Storage administrator expanded SAN capacity on the primary ERP volume during the Sunday change window with zero application downtime.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 2.6941,
+              "y": 0.934,
+              "z": -0.8439,
+              "pred": "benign_ops",
+              "conf": 0.3596
+            },
+            "after": {
+              "x": 1.8902,
+              "y": 0.4818,
+              "z": -0.9564,
+              "pred": "benign_ops",
+              "conf": 0.3212
+            },
+            "moved_distance": 0.9292,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s57",
+            "text": "Endpoint management platform pushed updated root CA certificates to five thousand corporate laptops before the scheduled legacy authority expiration.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.0845,
+              "y": 1.8693,
+              "z": -0.1753,
+              "pred": "benign_ops",
+              "conf": 0.2914
+            },
+            "after": {
+              "x": 0.4151,
+              "y": 1.1563,
+              "z": -0.252,
+              "pred": "benign_ops",
+              "conf": 0.2627
+            },
+            "moved_distance": 0.981,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s58",
+            "text": "Disaster-recovery drill successfully failed over payment API routing to the secondary cloud region and validated synthetic checkout transactions.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.9054,
+              "y": 0.9464,
+              "z": 2.9873,
+              "pred": "benign_ops",
+              "conf": 0.3454
+            },
+            "after": {
+              "x": 1.5644,
+              "y": 1.067,
+              "z": 2.7916,
+              "pred": "benign_ops",
+              "conf": 0.3288
+            },
+            "moved_distance": 0.4112,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s59",
+            "text": "Automated chaos-engineering service intentionally terminated three production checkout containers at peak hours under an approved resilience-testing schedule.",
+            "true_label": "benign_ops",
+            "is_borderline": true,
+            "before": {
+              "x": 0.9527,
+              "y": -0.6214,
+              "z": -0.0921,
+              "pred": "benign_ops",
+              "conf": 0.2851
+            },
+            "after": {
+              "x": 0.7949,
+              "y": -0.699,
+              "z": -0.2947,
+              "pred": "benign_ops",
+              "conf": 0.277
+            },
+            "moved_distance": 0.2683,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s60",
+            "text": "Internal red-team operator ran simulated credential-stuffing probes against the staging SSO portal under a signed executive engagement letter.",
+            "true_label": "benign_ops",
+            "is_borderline": true,
+            "before": {
+              "x": 1.5059,
+              "y": -0.2313,
+              "z": -0.4847,
+              "pred": "benign_ops",
+              "conf": 0.3071
+            },
+            "after": {
+              "x": 0.7789,
+              "y": -0.8263,
+              "z": -0.749,
+              "pred": "benign_ops",
+              "conf": 0.2734
+            },
+            "moved_distance": 0.9759,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          }
+        ]
+      }
+    },
+    "preset_fatigue_vs_endpoint": {
+      "preset_sha256": "784e27887203bb5d59f0cc376073c42f3d4ae666d076c93e1db90ab395eeb7c8",
+      "payload": {
+        "source": "live",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "encoder": "tfidf",
+        "dataset_sha256": "ad7bc918cfa83c96617edc25c072917aad1b93c139999ec9519bcbd6ee7595b3",
+        "preset_sha256": "784e27887203bb5d59f0cc376073c42f3d4ae666d076c93e1db90ab395eeb7c8",
+        "prompt_before": "Skim this noisy SIEM alert quickly to decide whether it resembles everyday background IT chatter that analysts can safely deprioritize.",
+        "prompt_after": "Perform endpoint threat hunting in plain language: distinguish suspicious host script/binary execution and outbound beaconing from external credential lures, employee policy violations, and authorized scheduled maintenance without repeating boilerplate.",
+        "metrics": {
+          "encoder": "tfidf",
+          "acc_before": 0.6,
+          "acc_after": 0.5833,
+          "flipped_count": 5,
+          "corrected": 1,
+          "regressed": 2,
+          "avg_shift_distance": 0.3621,
+          "pca_explained_variance": [
+            0.0333,
+            0.0287,
+            0.0267
+          ]
+        },
+        "points": [
+          {
+            "id": "s01",
+            "text": "External sender impersonating payroll operations emailed an urgent direct-deposit verification link pointing to a freshly registered lookalike portal.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -1.3478,
+              "y": -0.5029,
+              "z": 3.299,
+              "pred": "phishing",
+              "conf": 0.355
+            },
+            "after": {
+              "x": -1.1631,
+              "y": -0.5559,
+              "z": 2.7917,
+              "pred": "phishing",
+              "conf": 0.341
+            },
+            "moved_distance": 0.5425,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s02",
+            "text": "Finance associate received an unsolicited voicemail-notification HTML attachment capturing corporate single sign-on credentials through an obfuscated login form.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -1.5141,
+              "y": -1.8276,
+              "z": 0.7268,
+              "pred": "phishing",
+              "conf": 0.3162
+            },
+            "after": {
+              "x": -1.5652,
+              "y": -1.7023,
+              "z": 0.7416,
+              "pred": "phishing",
+              "conf": 0.314
+            },
+            "moved_distance": 0.1361,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s03",
+            "text": "Spoofed shipping carrier notice urged warehouse staff to enter Microsoft 365 passwords on an unauthenticated offshore web domain.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.4987,
+              "y": -2.2171,
+              "z": -0.151,
+              "pred": "phishing",
+              "conf": 0.2958
+            },
+            "after": {
+              "x": -0.4256,
+              "y": -2.1967,
+              "z": -0.2161,
+              "pred": "phishing",
+              "conf": 0.2932
+            },
+            "moved_distance": 0.1,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s04",
+            "text": "Multiple sales representatives received identical DocuSign-themed messages whose reply-to header routed responses to a disposable free webmail account.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.6195,
+              "y": 0.9747,
+              "z": 1.3368,
+              "pred": "phishing",
+              "conf": 0.2658
+            },
+            "after": {
+              "x": -0.7263,
+              "y": 0.7376,
+              "z": 1.3693,
+              "pred": "phishing",
+              "conf": 0.2722
+            },
+            "moved_distance": 0.2621,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s05",
+            "text": "Fake IT password-expiration alert redirected three accounting employees from corporate webmail to a cloned authentication page lacking valid TLS certificates.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.948,
+              "y": -0.2964,
+              "z": 1.5933,
+              "pred": "phishing",
+              "conf": 0.2866
+            },
+            "after": {
+              "x": 0.7659,
+              "y": -0.3268,
+              "z": 1.6381,
+              "pred": "phishing",
+              "conf": 0.2901
+            },
+            "moved_distance": 0.19,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s06",
+            "text": "Fraudulent CEO text message pressured a regional controller to purchase urgent gift cards and confirm codes outside corporate channels.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.2028,
+              "y": -0.1059,
+              "z": 0.2322,
+              "pred": "phishing",
+              "conf": 0.2559
+            },
+            "after": {
+              "x": 0.2028,
+              "y": -0.1059,
+              "z": 0.2322,
+              "pred": "phishing",
+              "conf": 0.2559
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s07",
+            "text": "Automated calendar invite from a familiar consulting partner contained an unfamiliar shortened URL requesting corporate SSO re-authentication before viewing slides.",
+            "true_label": "phishing",
+            "is_borderline": true,
+            "before": {
+              "x": -0.6806,
+              "y": -1.3748,
+              "z": 1.0295,
+              "pred": "phishing",
+              "conf": 0.3091
+            },
+            "after": {
+              "x": -0.7317,
+              "y": -1.2421,
+              "z": 0.9408,
+              "pred": "phishing",
+              "conf": 0.3041
+            },
+            "moved_distance": 0.1676,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s08",
+            "text": "Helpdesk chat message during the office VPN migration asked a traveling analyst to approve an unexpected push notification immediately.",
+            "true_label": "phishing",
+            "is_borderline": true,
+            "before": {
+              "x": 1.8239,
+              "y": 0.2281,
+              "z": 1.0016,
+              "pred": "benign_ops",
+              "conf": 0.3116
+            },
+            "after": {
+              "x": 1.8239,
+              "y": 0.2281,
+              "z": 1.0016,
+              "pred": "benign_ops",
+              "conf": 0.3116
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s09",
+            "text": "Workstation telemetry recorded an invoice macro spawning hidden PowerShell commands that fetched an encrypted DLL from an external IP.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -2.7934,
+              "y": -0.4248,
+              "z": 0.998,
+              "pred": "phishing",
+              "conf": 0.2969
+            },
+            "after": {
+              "x": -2.6426,
+              "y": -0.4563,
+              "z": 0.9147,
+              "pred": "phishing",
+              "conf": 0.295
+            },
+            "moved_distance": 0.1751,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s10",
+            "text": "Endpoint sensor quarantined a trojanized PDF reader binary attempting to dump LSASS credential memory and disable Windows Defender services.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.7379,
+              "y": 0.328,
+              "z": -0.5384,
+              "pred": "malware",
+              "conf": 0.278
+            },
+            "after": {
+              "x": -0.5701,
+              "y": 0.2023,
+              "z": -0.6451,
+              "pred": "malware",
+              "conf": 0.2748
+            },
+            "moved_distance": 0.2352,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s11",
+            "text": "Compromised Linux build host began executing a rogue cryptocurrency miner disguised under a system daemon process name after midnight.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.3119,
+              "y": 0.3698,
+              "z": -0.8571,
+              "pred": "malware",
+              "conf": 0.2739
+            },
+            "after": {
+              "x": -0.1993,
+              "y": 0.2906,
+              "z": -1.0336,
+              "pred": "malware",
+              "conf": 0.2734
+            },
+            "moved_distance": 0.2238,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s12",
+            "text": "Ransom-note creation and rapid mass file encryption triggered automatic network isolation on two branch-office file servers within ninety seconds.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": 0.835,
+              "y": -0.1101,
+              "z": -0.3726,
+              "pred": "benign_ops",
+              "conf": 0.2807
+            },
+            "after": {
+              "x": 0.835,
+              "y": -0.1101,
+              "z": -0.3726,
+              "pred": "benign_ops",
+              "conf": 0.2807
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s13",
+            "text": "Unsigned kernel driver dropped inside AppData established persistent registry run keys and initiated periodic encrypted beacons to an Eastern European host.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -2.7465,
+              "y": 3.0022,
+              "z": -0.8433,
+              "pred": "malware",
+              "conf": 0.3583
+            },
+            "after": {
+              "x": -2.2579,
+              "y": 2.7926,
+              "z": -0.7981,
+              "pred": "malware",
+              "conf": 0.3433
+            },
+            "moved_distance": 0.5336,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s14",
+            "text": "Reverse-shell payload embedded inside a pirated design plugin opened an interactive outbound command channel over non-standard port 4444.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.9276,
+              "y": 0.0543,
+              "z": -1.511,
+              "pred": "malware",
+              "conf": 0.2959
+            },
+            "after": {
+              "x": -0.6817,
+              "y": -0.0486,
+              "z": -1.2637,
+              "pred": "malware",
+              "conf": 0.2851
+            },
+            "moved_distance": 0.3636,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s15",
+            "text": "Developer laptop executed an obfuscated base64 PowerShell wrapper from a temporary downloads folder that queried local Active Directory group memberships.",
+            "true_label": "malware",
+            "is_borderline": true,
+            "before": {
+              "x": -0.7428,
+              "y": -1.4907,
+              "z": 0.4143,
+              "pred": "phishing",
+              "conf": 0.296
+            },
+            "after": {
+              "x": -0.7428,
+              "y": -1.4907,
+              "z": 0.4143,
+              "pred": "phishing",
+              "conf": 0.296
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s16",
+            "text": "Freshly updated open-source browser extension on a marketing workstation started transmitting session cookies and DOM tokens to an uncategorized analytics host.",
+            "true_label": "malware",
+            "is_borderline": true,
+            "before": {
+              "x": -0.5121,
+              "y": 1.4302,
+              "z": -1.2404,
+              "pred": "malware",
+              "conf": 0.2947
+            },
+            "after": {
+              "x": -0.5121,
+              "y": 1.4302,
+              "z": -1.2404,
+              "pred": "malware",
+              "conf": 0.2947
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s17",
+            "text": "Account executive synced twelve thousand customer billing records from Salesforce directly into an unmanaged personal Google Drive folder overnight.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -1.0626,
+              "y": 0.3799,
+              "z": -0.7212,
+              "pred": "malware",
+              "conf": 0.289
+            },
+            "after": {
+              "x": -1.0626,
+              "y": 0.3799,
+              "z": -0.7212,
+              "pred": "malware",
+              "conf": 0.289
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s18",
+            "text": "Software engineer pasted proprietary payment-routing source code and internal API tokens into an unapproved public generative chat website.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 0.424,
+              "y": 1.5451,
+              "z": -1.6887,
+              "pred": "benign_ops",
+              "conf": 0.2857
+            },
+            "after": {
+              "x": 0.424,
+              "y": 1.5451,
+              "z": -1.6887,
+              "pred": "benign_ops",
+              "conf": 0.2857
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s19",
+            "text": "Remote contractor disabled mandatory full-disk encryption and connected an unencrypted personal USB drive to copy quarterly product roadmaps.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.7767,
+              "y": 0.0081,
+              "z": -0.3351,
+              "pred": "malware",
+              "conf": 0.2724
+            },
+            "after": {
+              "x": -0.7767,
+              "y": 0.0081,
+              "z": -0.3351,
+              "pred": "malware",
+              "conf": 0.2724
+            },
+            "moved_distance": 0.0,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s20",
+            "text": "Branch manager posted privileged vault credentials inside an unencrypted team chat channel so an intern could update payroll tables.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -1.2427,
+              "y": 0.0075,
+              "z": -0.4198,
+              "pred": "malware",
+              "conf": 0.284
+            },
+            "after": {
+              "x": -0.9939,
+              "y": -0.0762,
+              "z": -0.2234,
+              "pred": "malware",
+              "conf": 0.2744
+            },
+            "moved_distance": 0.3278,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s21",
+            "text": "Regional analyst bypassed the corporate web proxy using a consumer VPN client installed without security review on a managed laptop.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 1.3747,
+              "y": -0.2815,
+              "z": 0.3498,
+              "pred": "benign_ops",
+              "conf": 0.2945
+            },
+            "after": {
+              "x": 0.7462,
+              "y": -0.3781,
+              "z": 0.2137,
+              "pred": "benign_ops",
+              "conf": 0.2703
+            },
+            "moved_distance": 0.6503,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s22",
+            "text": "HR coordinator emailed an unredacted employee SSN spreadsheet to a personal webmail inbox to finish benefits edits over the weekend.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -1.5383,
+              "y": 1.0446,
+              "z": 1.3356,
+              "pred": "malware",
+              "conf": 0.2709
+            },
+            "after": {
+              "x": -1.7401,
+              "y": 1.0653,
+              "z": 1.3096,
+              "pred": "malware",
+              "conf": 0.2757
+            },
+            "moved_distance": 0.2045,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s23",
+            "text": "Solutions architect uploaded an anonymized client architecture diagram to a free third-party flowchart site using a corporate email login.",
+            "true_label": "policy_violation",
+            "is_borderline": true,
+            "before": {
+              "x": -0.3761,
+              "y": -0.7335,
+              "z": 0.0489,
+              "pred": "phishing",
+              "conf": 0.2683
+            },
+            "after": {
+              "x": -0.4712,
+              "y": -0.8708,
+              "z": 0.1164,
+              "pred": "phishing",
+              "conf": 0.2735
+            },
+            "moved_distance": 0.1801,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s24",
+            "text": "Scheduled Ansible playbook rotated TLS certificates across all twelve production ingress gateways during the approved Sunday maintenance window.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 3.4732,
+              "y": -0.8451,
+              "z": 0.8174,
+              "pred": "benign_ops",
+              "conf": 0.3724
+            },
+            "after": {
+              "x": 2.8845,
+              "y": -0.7267,
+              "z": 0.4202,
+              "pred": "benign_ops",
+              "conf": 0.3523
+            },
+            "moved_distance": 0.72,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s25",
+            "text": "Automated nightly backup job encrypted and replicated PostgreSQL snapshots from the primary database cluster to the immutable disaster-recovery vault.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.119,
+              "y": 3.8537,
+              "z": 1.096,
+              "pred": "benign_ops",
+              "conf": 0.3137
+            },
+            "after": {
+              "x": 0.6309,
+              "y": 3.2025,
+              "z": 1.039,
+              "pred": "benign_ops",
+              "conf": 0.2891
+            },
+            "moved_distance": 0.8158,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s26",
+            "text": "Corporate patch-management service deployed signed monthly OS security updates and rebooted staging web nodes under change ticket CHG-4821.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 0.8434,
+              "y": -0.4967,
+              "z": -2.5806,
+              "pred": "benign_ops",
+              "conf": 0.2934
+            },
+            "after": {
+              "x": 1.1045,
+              "y": -0.4427,
+              "z": -2.3497,
+              "pred": "benign_ops",
+              "conf": 0.303
+            },
+            "moved_distance": 0.3527,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s27",
+            "text": "Database reliability engineer executed a pre-approved schema index migration on the analytics replica while monitoring query latency dashboards.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 2.4317,
+              "y": -0.3342,
+              "z": -0.704,
+              "pred": "benign_ops",
+              "conf": 0.3475
+            },
+            "after": {
+              "x": 2.0822,
+              "y": -0.3945,
+              "z": -0.5629,
+              "pred": "benign_ops",
+              "conf": 0.3306
+            },
+            "moved_distance": 0.3817,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s28",
+            "text": "CI pipeline built and signed the weekly mobile release artifact from the protected main branch after two peer approvals.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.9306,
+              "y": 0.5798,
+              "z": -0.6735,
+              "pred": "benign_ops",
+              "conf": 0.334
+            },
+            "after": {
+              "x": 2.1269,
+              "y": 0.6371,
+              "z": -0.552,
+              "pred": "benign_ops",
+              "conf": 0.342
+            },
+            "moved_distance": 0.2379,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s29",
+            "text": "Network operations team shifted primary egress traffic to the secondary ISP circuit to complete planned fiber maintenance with zero packet loss.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 2.0238,
+              "y": 1.3661,
+              "z": 2.3193,
+              "pred": "benign_ops",
+              "conf": 0.3185
+            },
+            "after": {
+              "x": 1.6015,
+              "y": 1.3792,
+              "z": 1.9262,
+              "pred": "benign_ops",
+              "conf": 0.3051
+            },
+            "moved_distance": 0.5771,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s30",
+            "text": "Authorized vulnerability scanner performed rapid SSH credential checks and full port sweeps across production subnets under change ticket CHG-4902.",
+            "true_label": "benign_ops",
+            "is_borderline": true,
+            "before": {
+              "x": 0.908,
+              "y": -0.3759,
+              "z": -2.8321,
+              "pred": "benign_ops",
+              "conf": 0.2985
+            },
+            "after": {
+              "x": 0.6875,
+              "y": -0.3373,
+              "z": -2.7007,
+              "pred": "benign_ops",
+              "conf": 0.289
+            },
+            "moved_distance": 0.2596,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s31",
+            "text": "Lookalike benefits-enrollment portal emailed QR codes instructing newly hired nurses to scan and authenticate their corporate Okta tokens immediately.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.3301,
+              "y": -0.0057,
+              "z": 3.679,
+              "pred": "phishing",
+              "conf": 0.3407
+            },
+            "after": {
+              "x": -0.1375,
+              "y": 0.4199,
+              "z": 1.6917,
+              "pred": "phishing",
+              "conf": 0.2829
+            },
+            "moved_distance": 2.0855,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s32",
+            "text": "Vendor wire-change request originated from a newly registered homoglyph domain differing by one letter from the supplier's real billing address.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.9318,
+              "y": -0.6624,
+              "z": -0.0292,
+              "pred": "benign_ops",
+              "conf": 0.2769
+            },
+            "after": {
+              "x": 0.7739,
+              "y": -0.6789,
+              "z": 0.2857,
+              "pred": "benign_ops",
+              "conf": 0.2682
+            },
+            "moved_distance": 0.3527,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s33",
+            "text": "Urgent HR disciplinary notice embedded a tracking pixel and credential-capture form hosted on an abused cloud storage bucket.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.4738,
+              "y": -1.1343,
+              "z": -0.9355,
+              "pred": "malware",
+              "conf": 0.2644
+            },
+            "after": {
+              "x": -0.5242,
+              "y": -1.1934,
+              "z": -0.8931,
+              "pred": "malware",
+              "conf": 0.2642
+            },
+            "moved_distance": 0.0885,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s34",
+            "text": "Voice caller pretending to be tier-two identity support coached a remote recruiter into reading back a six-digit hardware OTP code.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -0.1148,
+              "y": -0.1373,
+              "z": 0.2206,
+              "pred": "phishing",
+              "conf": 0.2585
+            },
+            "after": {
+              "x": -0.1951,
+              "y": -0.0521,
+              "z": -0.1394,
+              "pred": "malware",
+              "conf": 0.256
+            },
+            "moved_distance": 0.3786,
+            "flipped": true,
+            "outcome": "regressed"
+          },
+          {
+            "id": "s35",
+            "text": "Spoofed cloud-storage quota warning threatened immediate inbox deletion unless executives re-entered directory passwords on a third-party survey site.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": 0.3772,
+              "y": -2.1168,
+              "z": -0.6462,
+              "pred": "phishing",
+              "conf": 0.2748
+            },
+            "after": {
+              "x": 0.346,
+              "y": -2.119,
+              "z": -0.6169,
+              "pred": "phishing",
+              "conf": 0.2758
+            },
+            "moved_distance": 0.0429,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s36",
+            "text": "Compromised partner mailbox sent an encrypted ZIP attachment accompanied by a fake single sign-on confirmation page targeting treasury staff.",
+            "true_label": "phishing",
+            "is_borderline": false,
+            "before": {
+              "x": -1.6547,
+              "y": -0.1983,
+              "z": 1.024,
+              "pred": "phishing",
+              "conf": 0.2885
+            },
+            "after": {
+              "x": -1.2192,
+              "y": -0.2311,
+              "z": 0.8098,
+              "pred": "phishing",
+              "conf": 0.2816
+            },
+            "moved_distance": 0.4864,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s37",
+            "text": "Recruiter received a LinkedIn PDF resume from a real industry applicant containing an external portfolio link prompting Microsoft 365 login.",
+            "true_label": "phishing",
+            "is_borderline": true,
+            "before": {
+              "x": -2.0512,
+              "y": -2.3565,
+              "z": 1.2214,
+              "pred": "phishing",
+              "conf": 0.3446
+            },
+            "after": {
+              "x": -1.5647,
+              "y": -2.0301,
+              "z": 0.9752,
+              "pred": "phishing",
+              "conf": 0.3278
+            },
+            "moved_distance": 0.6355,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s38",
+            "text": "WMI event subscription persisted across reboots on a domain controller and periodically launched a fileless memory-resident implant.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": 0.8442,
+              "y": -1.6478,
+              "z": -0.3528,
+              "pred": "phishing",
+              "conf": 0.2682
+            },
+            "after": {
+              "x": 0.8355,
+              "y": -1.1378,
+              "z": -0.8366,
+              "pred": "benign_ops",
+              "conf": 0.2756
+            },
+            "moved_distance": 0.703,
+            "flipped": true,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s39",
+            "text": "Compromised kiosk terminal started exfiltrating point-of-sale track data through DNS tunneling queries aimed at an unregistered resolver.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -1.0326,
+              "y": 0.6579,
+              "z": 0.4686,
+              "pred": "malware",
+              "conf": 0.271
+            },
+            "after": {
+              "x": -0.6948,
+              "y": 0.2314,
+              "z": 0.1227,
+              "pred": "malware",
+              "conf": 0.2653
+            },
+            "moved_distance": 0.6447,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s40",
+            "text": "Suspicious DLL side-loading inside a signed conferencing installer injected keylogging hooks into browser processes handling treasury portals.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -0.8213,
+              "y": 0.1485,
+              "z": -1.6675,
+              "pred": "malware",
+              "conf": 0.297
+            },
+            "after": {
+              "x": -0.5222,
+              "y": 0.0217,
+              "z": -1.362,
+              "pred": "malware",
+              "conf": 0.2837
+            },
+            "moved_distance": 0.4459,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s41",
+            "text": "Container runtime alert detected an alpine pod escaping its namespace to mount the host root filesystem and drop an ELF backdoor.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -1.4203,
+              "y": 2.7281,
+              "z": -0.7187,
+              "pred": "malware",
+              "conf": 0.3207
+            },
+            "after": {
+              "x": -0.8529,
+              "y": 2.3604,
+              "z": -0.8256,
+              "pred": "malware",
+              "conf": 0.305
+            },
+            "moved_distance": 0.6845,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s42",
+            "text": "Lateral-movement sensor flagged unauthorized PsExec service creation deploying a Cobalt Strike beacon across four engineering workstations at 03:00 UTC.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": 0.5196,
+              "y": -1.671,
+              "z": -1.0576,
+              "pred": "benign_ops",
+              "conf": 0.2609
+            },
+            "after": {
+              "x": -0.0625,
+              "y": -1.4824,
+              "z": -0.9762,
+              "pred": "phishing",
+              "conf": 0.2569
+            },
+            "moved_distance": 0.6173,
+            "flipped": true,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s43",
+            "text": "Trojanized npm dependency executed a post-install script that harvested AWS access keys and SSH private files into an outbound archive.",
+            "true_label": "malware",
+            "is_borderline": false,
+            "before": {
+              "x": -1.2554,
+              "y": 1.6612,
+              "z": -2.5263,
+              "pred": "malware",
+              "conf": 0.3368
+            },
+            "after": {
+              "x": -1.4097,
+              "y": 1.4007,
+              "z": -2.1842,
+              "pred": "malware",
+              "conf": 0.3325
+            },
+            "moved_distance": 0.4568,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s44",
+            "text": "Finance workstation launched an unsigned VBA macro spreadsheet downloaded from an industry forum that spawned curl to fetch live exchange rates.",
+            "true_label": "malware",
+            "is_borderline": true,
+            "before": {
+              "x": -1.9832,
+              "y": 0.4551,
+              "z": 0.7404,
+              "pred": "malware",
+              "conf": 0.2841
+            },
+            "after": {
+              "x": -2.1521,
+              "y": 0.4169,
+              "z": 0.7654,
+              "pred": "malware",
+              "conf": 0.2867
+            },
+            "moved_distance": 0.175,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s45",
+            "text": "Product manager created a public S3 bucket without encryption to share pre-release telemetry exports with an external analytics agency.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -2.3679,
+              "y": -1.262,
+              "z": 0.716,
+              "pred": "phishing",
+              "conf": 0.3067
+            },
+            "after": {
+              "x": -1.4124,
+              "y": -1.0556,
+              "z": 0.5601,
+              "pred": "phishing",
+              "conf": 0.294
+            },
+            "moved_distance": 0.9899,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s46",
+            "text": "Field technician left a corporate tablet unlocked without biometric lock enabled in an airport lounge while still authenticated to CRM.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -1.3109,
+              "y": 0.2546,
+              "z": -0.2517,
+              "pred": "malware",
+              "conf": 0.2852
+            },
+            "after": {
+              "x": -1.1669,
+              "y": 0.2058,
+              "z": -0.1336,
+              "pred": "malware",
+              "conf": 0.2795
+            },
+            "moved_distance": 0.1925,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s47",
+            "text": "DevOps contractor hardcoded production database administrator passwords inside a public GitHub gist while troubleshooting an overnight deployment issue.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.1926,
+              "y": -0.7561,
+              "z": -1.3323,
+              "pred": "malware",
+              "conf": 0.2682
+            },
+            "after": {
+              "x": -0.2306,
+              "y": -0.6103,
+              "z": -1.1302,
+              "pred": "malware",
+              "conf": 0.2672
+            },
+            "moved_distance": 0.2521,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s48",
+            "text": "Marketing intern installed unauthorized torrent software on a company MacBook and downloaded copyrighted media over the corporate office Wi-Fi.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 0.4162,
+              "y": 0.0081,
+              "z": -1.3267,
+              "pred": "benign_ops",
+              "conf": 0.2722
+            },
+            "after": {
+              "x": 0.8009,
+              "y": 0.1619,
+              "z": -0.9638,
+              "pred": "benign_ops",
+              "conf": 0.2859
+            },
+            "moved_distance": 0.5508,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s49",
+            "text": "Senior engineer bypassed peer code review by force-pushing unapproved authentication logic directly to the protected production release branch.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": 2.5076,
+              "y": 1.3335,
+              "z": 0.8554,
+              "pred": "benign_ops",
+              "conf": 0.3528
+            },
+            "after": {
+              "x": 2.0247,
+              "y": 1.0431,
+              "z": 0.5186,
+              "pred": "benign_ops",
+              "conf": 0.3322
+            },
+            "moved_distance": 0.6565,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s50",
+            "text": "Customer-success lead forwarded confidential renewal contracts containing pricing tiers from corporate email to an unsecured personal laptop before resigning.",
+            "true_label": "policy_violation",
+            "is_borderline": false,
+            "before": {
+              "x": -0.8824,
+              "y": 0.6754,
+              "z": 0.3093,
+              "pred": "malware",
+              "conf": 0.2706
+            },
+            "after": {
+              "x": -0.7908,
+              "y": 0.2992,
+              "z": 0.3218,
+              "pred": "malware",
+              "conf": 0.2647
+            },
+            "moved_distance": 0.3874,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s51",
+            "text": "Data scientist exported a scrubbed synthetic training subset to a personal GPU workstation at home to speed up overnight model prototyping.",
+            "true_label": "policy_violation",
+            "is_borderline": true,
+            "before": {
+              "x": -0.6483,
+              "y": 0.942,
+              "z": 0.7179,
+              "pred": "malware",
+              "conf": 0.2615
+            },
+            "after": {
+              "x": -0.6861,
+              "y": 1.1238,
+              "z": 0.8306,
+              "pred": "malware",
+              "conf": 0.2623
+            },
+            "moved_distance": 0.2172,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s52",
+            "text": "QA analyst temporarily disabled local firewall filtering on a test laptop for twenty minutes while debugging a stubborn staging webhook timeout.",
+            "true_label": "policy_violation",
+            "is_borderline": true,
+            "before": {
+              "x": 1.0465,
+              "y": -1.5249,
+              "z": 1.3119,
+              "pred": "phishing",
+              "conf": 0.3054
+            },
+            "after": {
+              "x": 0.92,
+              "y": -1.4251,
+              "z": 1.0618,
+              "pred": "phishing",
+              "conf": 0.298
+            },
+            "moved_distance": 0.2975,
+            "flipped": false,
+            "outcome": "unchanged_wrong"
+          },
+          {
+            "id": "s53",
+            "text": "Site reliability engineer drained traffic from Europe-West Kubernetes nodes to execute a planned cluster version upgrade under change CHG-5104.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.8192,
+              "y": -0.0027,
+              "z": -0.7406,
+              "pred": "benign_ops",
+              "conf": 0.3246
+            },
+            "after": {
+              "x": 1.581,
+              "y": -0.1246,
+              "z": -0.6601,
+              "pred": "benign_ops",
+              "conf": 0.3129
+            },
+            "moved_distance": 0.2794,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s54",
+            "text": "Identity governance workflow automatically revoked dormant contractor accounts thirty days after project offboarding and logged audit completion records.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 0.1761,
+              "y": -0.576,
+              "z": -0.5634,
+              "pred": "benign_ops",
+              "conf": 0.2534
+            },
+            "after": {
+              "x": -0.152,
+              "y": -0.1662,
+              "z": -0.7823,
+              "pred": "malware",
+              "conf": 0.2641
+            },
+            "moved_distance": 0.5688,
+            "flipped": true,
+            "outcome": "regressed"
+          },
+          {
+            "id": "s55",
+            "text": "Monitoring pipeline rotated read-only Prometheus scrape tokens across all regional observability clusters following the quarterly secret-rotation calendar.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.2234,
+              "y": -0.6535,
+              "z": -0.9812,
+              "pred": "benign_ops",
+              "conf": 0.2962
+            },
+            "after": {
+              "x": 1.5191,
+              "y": -0.5358,
+              "z": -0.7547,
+              "pred": "benign_ops",
+              "conf": 0.3074
+            },
+            "moved_distance": 0.3906,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s56",
+            "text": "Storage administrator expanded SAN capacity on the primary ERP volume during the Sunday change window with zero application downtime.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 3.2438,
+              "y": -0.5395,
+              "z": 0.8569,
+              "pred": "benign_ops",
+              "conf": 0.3653
+            },
+            "after": {
+              "x": 2.8931,
+              "y": -0.6499,
+              "z": 0.8954,
+              "pred": "benign_ops",
+              "conf": 0.3484
+            },
+            "moved_distance": 0.3697,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s57",
+            "text": "Endpoint management platform pushed updated root CA certificates to five thousand corporate laptops before the scheduled legacy authority expiration.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 0.303,
+              "y": 0.592,
+              "z": 0.1813,
+              "pred": "benign_ops",
+              "conf": 0.2619
+            },
+            "after": {
+              "x": 0.3515,
+              "y": 0.6493,
+              "z": 0.2729,
+              "pred": "benign_ops",
+              "conf": 0.2636
+            },
+            "moved_distance": 0.1184,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s58",
+            "text": "Disaster-recovery drill successfully failed over payment API routing to the secondary cloud region and validated synthetic checkout transactions.",
+            "true_label": "benign_ops",
+            "is_borderline": false,
+            "before": {
+              "x": 1.5413,
+              "y": 3.7963,
+              "z": 0.9233,
+              "pred": "benign_ops",
+              "conf": 0.3324
+            },
+            "after": {
+              "x": 1.4644,
+              "y": 3.3621,
+              "z": 0.74,
+              "pred": "benign_ops",
+              "conf": 0.3269
+            },
+            "moved_distance": 0.4775,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s59",
+            "text": "Automated chaos-engineering service intentionally terminated three production checkout containers at peak hours under an approved resilience-testing schedule.",
+            "true_label": "benign_ops",
+            "is_borderline": true,
+            "before": {
+              "x": 0.7474,
+              "y": -1.3292,
+              "z": -1.1646,
+              "pred": "benign_ops",
+              "conf": 0.2732
+            },
+            "after": {
+              "x": 0.3806,
+              "y": -1.2,
+              "z": -1.0625,
+              "pred": "benign_ops",
+              "conf": 0.2596
+            },
+            "moved_distance": 0.4021,
+            "flipped": false,
+            "outcome": "unchanged_correct"
+          },
+          {
+            "id": "s60",
+            "text": "Internal red-team operator ran simulated credential-stuffing probes against the staging SSO portal under a signed executive engagement letter.",
+            "true_label": "benign_ops",
+            "is_borderline": true,
+            "before": {
+              "x": 0.2731,
+              "y": -0.4337,
+              "z": -0.0614,
+              "pred": "phishing",
+              "conf": 0.255
+            },
+            "after": {
+              "x": 0.2731,
+              "y": -0.3549,
+              "z": -0.1793,
+              "pred": "benign_ops",
+              "conf": 0.2559
+            },
+            "moved_distance": 0.1418,
+            "flipped": true,
+            "outcome": "corrected"
+          }
+        ]
+      }
+    }
+  }
+}
