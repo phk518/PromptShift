@@ -1,0 +1,197 @@
+[
+  {
+    "id": "t1",
+    "split": "tune",
+    "note": "Simple feature request",
+    "input": "Would love if you added dark mode to the mobile settings page. Not urgent at all, just nice to have!",
+    "expected": {
+      "category": "feature",
+      "priority": "low",
+      "escalate": false,
+      "order_id": null,
+      "sla_hours": 72
+    }
+  },
+  {
+    "id": "t2",
+    "split": "tune",
+    "note": "Urgent tone trap without escalation trigger",
+    "input": "URGENT!! The dashboard charts load super slowly today (takes ~8 seconds) and I have a meeting in an hour! Still works if I wait, just super annoying. No order involved.",
+    "expected": {
+      "category": "bug",
+      "priority": "med",
+      "escalate": false,
+      "order_id": null,
+      "sla_hours": 24
+    }
+  },
+  {
+    "id": "t3",
+    "split": "tune",
+    "note": "Sarcastic duplicate charge with invoice ID",
+    "input": "Oh fantastic, thanks so much for charging my corporate card twice this morning on invoice INV-4920. Fix this immediately before our finance team loses it.",
+    "expected": {
+      "category": "billing",
+      "priority": "high",
+      "escalate": true,
+      "order_id": "INV-4920",
+      "sla_hours": 1
+    }
+  },
+  {
+    "id": "t4",
+    "split": "tune",
+    "note": "Multi-user production outage with order ID",
+    "input": "Our workspace API started returning 500 errors for every user in our organization 10 minutes ago and our whole production checkout is down! Order ORD-7731.",
+    "expected": {
+      "category": "bug",
+      "priority": "high",
+      "escalate": true,
+      "order_id": "ORD-7731",
+      "sla_hours": 1
+    }
+  },
+  {
+    "id": "t5",
+    "split": "tune",
+    "note": "Dual issue: 2FA lockout (account > feature)",
+    "input": "My 2FA SMS code isn't arriving so I am completely locked out of my account, and by the way I wish you guys supported passkeys too.",
+    "expected": {
+      "category": "account",
+      "priority": "high",
+      "escalate": false,
+      "order_id": null,
+      "sla_hours": 4
+    }
+  },
+  {
+    "id": "t6",
+    "split": "tune",
+    "note": "Interacting rules: billing + bug both active (billing > bug)",
+    "input": "Our sync worker keeps throwing 502 errors (we can still upload manually as a workaround), and we also need an updated VAT tax ID added to our paid invoice INV-3310.",
+    "expected": {
+      "category": "billing",
+      "priority": "med",
+      "escalate": false,
+      "order_id": "INV-3310",
+      "sla_hours": 24
+    }
+  },
+  {
+    "id": "t7",
+    "split": "tune",
+    "note": "Distracting details: two IDs where first order worked fine",
+    "input": "Order ORD-1004 delivered smoothly last month with zero issues, so I was surprised when renewal invoice INV-2099 got declined today. I can still access everything for now, just need to fix the card before Friday.",
+    "expected": {
+      "category": "billing",
+      "priority": "med",
+      "escalate": false,
+      "order_id": "INV-2099",
+      "sla_hours": 24
+    }
+  },
+  {
+    "id": "t8",
+    "split": "tune",
+    "note": "Change of mind: withdraws refund/account cancel, keeps bug with workaround",
+    "input": "I was about to cancel my subscription and ask for a refund because the new dashboard export kept crashing on me—actually forget the refund, I want to keep my account, just fix the crashing export button! We have a manual workaround for now.",
+    "expected": {
+      "category": "bug",
+      "priority": "med",
+      "escalate": false,
+      "order_id": null,
+      "sla_hours": 24
+    }
+  },
+  {
+    "id": "t9",
+    "split": "tune",
+    "note": "Resolved account distractor + active duplicate charge",
+    "input": "Earlier today our admin password reset email was slow, though that part finally worked and I'm in now. However, checking our billing tab I see invoice INV-9082 billed us $49 twice on the same day!",
+    "expected": {
+      "category": "billing",
+      "priority": "high",
+      "escalate": true,
+      "order_id": "INV-9082",
+      "sla_hours": 1
+    }
+  },
+  {
+    "id": "t10",
+    "split": "tune",
+    "note": "Distracting fine order + security breach & legal notice on permissions",
+    "input": "My old order ORD-0012 from last year was fine, no issue there. Today a former contractor who was removed from our org still has active admin permissions and just downloaded client PII—our legal counsel is preparing a formal notice.",
+    "expected": {
+      "category": "account",
+      "priority": "high",
+      "escalate": true,
+      "order_id": null,
+      "sla_hours": 1
+    }
+  },
+  {
+    "id": "h1",
+    "split": "holdout",
+    "note": "Holdout: change of mind (withdraws SSO) + urgent multi-user outage",
+    "input": "I'm furious! I wrote earlier asking to add SAML SSO, actually forget SSO—right now nobody on my team of 12 can reach the app because our entire workspace is throwing 503 outage errors!!!",
+    "expected": {
+      "category": "bug",
+      "priority": "high",
+      "escalate": true,
+      "order_id": null,
+      "sla_hours": 1
+    }
+  },
+  {
+    "id": "h2",
+    "split": "holdout",
+    "note": "Holdout: two IDs + double charge + feature wish (billing > feature)",
+    "input": "Invoice INV-4100 paid smoothly last quarter, no problems with it. For our current order ORD-6210, we got double-charged on our card, and also could you someday add dark mode to invoices?",
+    "expected": {
+      "category": "billing",
+      "priority": "high",
+      "escalate": true,
+      "order_id": "ORD-6210",
+      "sla_hours": 1
+    }
+  },
+  {
+    "id": "h3",
+    "split": "holdout",
+    "note": "Holdout: bug vs account interaction (account > bug)",
+    "input": "Two issues right now: the mobile chart tooltip overlaps text slightly (cosmetic), and my teammate cannot reset his password at all so he is completely blocked from signing in.",
+    "expected": {
+      "category": "account",
+      "priority": "high",
+      "escalate": false,
+      "order_id": null,
+      "sla_hours": 4
+    }
+  },
+  {
+    "id": "h4",
+    "split": "holdout",
+    "note": "Holdout: resolved bug distractor + urgent tone + non-urgent receipt request",
+    "input": "ASAP please!! Yesterday's export crash fixed itself after you guys pushed a patch, so that's all good now. What I still need today is just a PDF copy of receipt INV-7740 for bookkeeping—nothing is blocked.",
+    "expected": {
+      "category": "billing",
+      "priority": "med",
+      "escalate": false,
+      "order_id": "INV-7740",
+      "sla_hours": 24
+    }
+  },
+  {
+    "id": "h5",
+    "split": "holdout",
+    "note": "Holdout: resolved billing distractor + two IDs + bug with workaround",
+    "input": "Forget my earlier question about changing the billing email on INV-1102—that's sorted. What's still broken is that when I try to download analytics reports under subscription ORD-8891, the CSV button gives a 404 error, though I can still copy the table from the browser.",
+    "expected": {
+      "category": "bug",
+      "priority": "med",
+      "escalate": false,
+      "order_id": "ORD-8891",
+      "sla_hours": 24
+    }
+  }
+]

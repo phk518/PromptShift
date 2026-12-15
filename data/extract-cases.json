@@ -1,0 +1,132 @@
+[
+  {
+    "id": "e1",
+    "split": "tune",
+    "note": "Resolved distractor + type update on same ID + duplicate charge escalation",
+    "input": "Hi support, messy week here so putting everything in one thread:\n1) Last month's invoice INV-1020 ($50.00) actually cleared fine yesterday, so ignore my earlier panic about that one—we're all good there.\n2) For order ORD-4410, the monitor stand arrived cracked in half ($89.50). Can you send a replacement right away?\n3) Also, I want to cancel subscription order ORD-2105 ($29.00) before tomorrow's renewal hits.\n\nUpdate 2 hours later: Looking at my bank statement just now, I realized ORD-4410 wasn't just cracked—actually forget the replacement on ORD-4410, I bought one locally instead, just issue a full refund for $89.50. Oh, and invoice INV-3090 had an unauthorized duplicate charge of $120.00—please fix that immediately!",
+    "expected": {
+      "items": [
+        { "ref_id": "INV-3090", "type": "refund", "amount_cents": 12000, "escalate": true },
+        { "ref_id": "ORD-2105", "type": "cancel", "amount_cents": 2900, "escalate": false },
+        { "ref_id": "ORD-4410", "type": "refund", "amount_cents": 8950, "escalate": false }
+      ]
+    }
+  },
+  {
+    "id": "e2",
+    "split": "tune",
+    "note": "4 active items + 1 withdrawn + null amounts + reaffirmation of billing_fix",
+    "input": "Hello team, forwarding our ops backlog from Monday through Wednesday:\nMonday: Please send a corrected VAT receipt for invoice INV-8801 ($340.00), our accounting team needs the tax ID updated.\nTuesday morning: User reported order ORD-1190 arrived missing the power cable—please ship a replacement (no price listed on the packing slip). Also, we originally asked to cancel ORD-5500 ($15.00), never mind on ORD-5500 because the client decided to keep it.\nTuesday afternoon: Order ORD-3320 ($74.25) never delivered after 3 weeks, we need a refund on that one.\nWednesday: Please cancel order ORD-7002 before it ships (amount not finalized yet). Note that for INV-8801 from Monday, our CFO says we no longer need a refund, just the VAT billing fix mentioned earlier.",
+    "expected": {
+      "items": [
+        { "ref_id": "INV-8801", "type": "billing_fix", "amount_cents": 34000, "escalate": false },
+        { "ref_id": "ORD-1190", "type": "replacement", "amount_cents": null, "escalate": false },
+        { "ref_id": "ORD-3320", "type": "refund", "amount_cents": 7425, "escalate": false },
+        { "ref_id": "ORD-7002", "type": "cancel", "amount_cents": null, "escalate": false }
+      ]
+    }
+  },
+  {
+    "id": "e3",
+    "split": "tune",
+    "note": "Settled distractor + unauthorized legal threat + 4 active items",
+    "input": "Checking in on four account items:\nFirst, invoice INV-2201 ($19.99) from January was refunded last week—all settled, nothing needed.\nSecond, order ORD-9012 ($250.00) was placed by a former vendor without authorization and our legal counsel is demanding a full refund immediately.\nThird, for invoice INV-6150 ($45.00), we need to switch the payment method on file to our new corporate card.\nFourth, order ORD-3040 ($60.00) arrived damaged; we need a replacement sent out. Wait—before you touch INV-6150, keep the payment fix on INV-6150, and also cancel order ORD-1400 ($85.00) which hasn't shipped yet.",
+    "expected": {
+      "items": [
+        { "ref_id": "INV-6150", "type": "billing_fix", "amount_cents": 4500, "escalate": false },
+        { "ref_id": "ORD-1400", "type": "cancel", "amount_cents": 8500, "escalate": false },
+        { "ref_id": "ORD-3040", "type": "replacement", "amount_cents": 6000, "escalate": false },
+        { "ref_id": "ORD-9012", "type": "refund", "amount_cents": 25000, "escalate": true }
+      ]
+    }
+  },
+  {
+    "id": "e4",
+    "split": "tune",
+    "note": "Late retraction + late type flip on same ID + duplicate charge",
+    "input": "Batch update from our procurement desk:\n- ORD-5101 ($110.00): Please cancel this order right away.\n- INV-4020 ($500.00): Duplicate charge hit our account this morning, refund needed.\n- ORD-2280 ($42.10): Missing accessory in the box, please send a replacement.\n- INV-7310: Need our billing address corrected on this invoice ($95.00).\n\nQuick follow-up 10 minutes later: Warehouse just confirmed ORD-5101 already shipped and we actually want to keep it after all, so drop the cancel request for ORD-5101. Everything else above still stands, except for ORD-2280—don't send a replacement anymore, just refund the $42.10 instead.",
+    "expected": {
+      "items": [
+        { "ref_id": "INV-4020", "type": "refund", "amount_cents": 50000, "escalate": true },
+        { "ref_id": "INV-7310", "type": "billing_fix", "amount_cents": 9500, "escalate": false },
+        { "ref_id": "ORD-2280", "type": "refund", "amount_cents": 4210, "escalate": false }
+      ]
+    }
+  },
+  {
+    "id": "e5",
+    "split": "tune",
+    "note": "Slack chat transcript with 5 IDs, 2 excluded, 1 null amount, 1 unauthorized charge",
+    "input": "Hi Support, pasting our whole Slack recap so nothing gets missed:\n[09:10] Alex: Can someone cancel ORD-8100 ($310.00)? We ordered the wrong tier.\n[09:15] Priya: Wait, ORD-6050 ($14.95) also failed to deliver—can we get a replacement shipped?\n[09:22] Alex: Actually ignore ORD-8100, leadership approved the higher tier so keep that order active!\n[10:05] Sam: Separate issue—invoice INV-9940 was billed without our permission (unauthorized charge of $640.00). We need a refund right away.\n[10:30] Priya: Also for invoice INV-1205, we just need the company name updated on the receipt (amount not mentioned). And my earlier question on ORD-3001 ($22.00) got resolved on live chat already.",
+    "expected": {
+      "items": [
+        { "ref_id": "INV-1205", "type": "billing_fix", "amount_cents": null, "escalate": false },
+        { "ref_id": "INV-9940", "type": "refund", "amount_cents": 64000, "escalate": true },
+        { "ref_id": "ORD-6050", "type": "replacement", "amount_cents": 1495, "escalate": false }
+      ]
+    }
+  },
+  {
+    "id": "eh1",
+    "split": "holdout",
+    "note": "Holdout: 1 resolved + duplicate charge + tax fix + replacement",
+    "input": "Hi there, updates on our account:\nFirst, order ORD-1500 ($35.00) finally showed up on our porch today, so disregard my complaint about it.\nSecond, invoice INV-5010 ($215.00) was charged twice by mistake—we need a refund on that duplicate charge.\nThird, please update our tax exemption number on invoice INV-3005 ($180.00).\nUpdate: For ORD-7720 ($62.50), the wrong size arrived; please ship a replacement.",
+    "expected": {
+      "items": [
+        { "ref_id": "INV-3005", "type": "billing_fix", "amount_cents": 18000, "escalate": false },
+        { "ref_id": "INV-5010", "type": "refund", "amount_cents": 21500, "escalate": true },
+        { "ref_id": "ORD-7720", "type": "replacement", "amount_cents": 6250, "escalate": false }
+      ]
+    }
+  },
+  {
+    "id": "eh2",
+    "split": "holdout",
+    "note": "Holdout: 1 dropped + 1 flipped cancel->refund + 1 null amount billing_fix",
+    "input": "Procurement email thread:\n- Cancel order ORD-9100 ($125.00) before dispatch.\n- Ship a replacement for broken item in ORD-4400 ($48.00).\n- Update payment card on invoice INV-2200 (amount not listed).\nLater reply: Scratch that on ORD-4400—our tech fixed it with spare parts, so no replacement needed. And on ORD-9100, it turns out it already billed us anyway, so switch ORD-9100 from cancel to a full refund of $125.00.",
+    "expected": {
+      "items": [
+        { "ref_id": "INV-2200", "type": "billing_fix", "amount_cents": null, "escalate": false },
+        { "ref_id": "ORD-9100", "type": "refund", "amount_cents": 12500, "escalate": false }
+      ]
+    }
+  },
+  {
+    "id": "eh3",
+    "split": "holdout",
+    "note": "Holdout: 1 withdrawn + unauthorized/legal escalation + null amount cancel + PO billing_fix",
+    "input": "Weekly finance check:\n1. INV-6100 ($99.00) — unauthorized renewal charge after cancellation, our legal team is copied and wants a refund.\n2. ORD-2505 ($18.75) — never mind canceling this, keep it active.\n3. ORD-8310 — please cancel this extra order before it ships (no price shown).\n4. INV-1090 ($410.00) — just need a fresh PDF invoice with our new PO number added.",
+    "expected": {
+      "items": [
+        { "ref_id": "INV-1090", "type": "billing_fix", "amount_cents": 41000, "escalate": false },
+        { "ref_id": "INV-6100", "type": "refund", "amount_cents": 9900, "escalate": true },
+        { "ref_id": "ORD-8310", "type": "cancel", "amount_cents": null, "escalate": false }
+      ]
+    }
+  },
+  {
+    "id": "eh4",
+    "split": "holdout",
+    "note": "Holdout: replacement flipped to cancel + double charge + resolved distractor + billing_fix",
+    "input": "Support summary:\nEarlier today I asked for a replacement on ORD-3120 ($79.00), actually cancel ORD-3120 altogether instead of replacing it.\nAlso, INV-7800 ($150.00) had a double charge—please refund it.\nNote that ORD-1110 ($25.00) from last Tuesday was resolved by phone support already.\nFinally, please fix the billing email on INV-4900 ($300.00).",
+    "expected": {
+      "items": [
+        { "ref_id": "INV-4900", "type": "billing_fix", "amount_cents": 30000, "escalate": false },
+        { "ref_id": "INV-7800", "type": "refund", "amount_cents": 15000, "escalate": true },
+        { "ref_id": "ORD-3120", "type": "cancel", "amount_cents": 7900, "escalate": false }
+      ]
+    }
+  },
+  {
+    "id": "eh5",
+    "split": "holdout",
+    "note": "Holdout: 1 settled + 1 do-not-cancel retraction + decimal cents 19999 + VAT fix",
+    "input": "Team notes from customer call:\n- Customer asked to replace damaged unit in ORD-6620 ($199.99).\n- Customer also wants to cancel pending subscription ORD-2040 ($49.00).\n- Invoice INV-8840 ($55.00) was settled and requires no action.\n- Late note from call wrap-up: Customer decided to keep ORD-2040 after a discount was offered, so do not cancel ORD-2040. They also asked to update the VAT ID on invoice INV-5120 ($275.00).",
+    "expected": {
+      "items": [
+        { "ref_id": "INV-5120", "type": "billing_fix", "amount_cents": 27500, "escalate": false },
+        { "ref_id": "ORD-6620", "type": "replacement", "amount_cents": 19999, "escalate": false }
+      ]
+    }
+  }
+]

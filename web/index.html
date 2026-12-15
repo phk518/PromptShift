@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PromptShift — 3D Latent-Space &amp; Decision-Boundary Explorer</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #080b10;
+        --panel: #10151f;
+        --border: #202a3b;
+        --text: #e6ecf5;
+        --muted: #8a98b0;
+        --accent: #38bdf8;
+        --good: #22c55e;
+        --bad: #ef4444;
+        --warn: #f59e0b;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0; padding: 0; width: 100%; height: 100%;
+        background: var(--bg); color: var(--text);
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        overflow: hidden;
+      }
+      .app-shell {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        height: 100vh;
+      }
+      .top-bar {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 10px 16px; border-bottom: 1px solid var(--border);
+        background: #0b0f17; gap: 12px; flex-wrap: wrap;
+      }
+      .brand { font-weight: 700; letter-spacing: 0.04em; font-size: 0.95rem; }
+      .badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .badge {
+        font-family: ui-monospace, monospace; font-size: 0.72rem;
+        padding: 4px 8px; border-radius: 4px;
+        border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+      }
+      .badge.live { color: var(--good); border-color: rgba(34,197,94,0.4); }
+      .badge.fallback { color: var(--warn); border-color: rgba(245,158,11,0.4); }
+      .badge.encoder { color: var(--accent); border-color: rgba(56,189,248,0.4); }
+      .workspace {
+        display: grid; grid-template-columns: 360px 1fr 340px;
+        min-height: 0;
+      }
+      .sidebar {
+        background: var(--panel); border-right: 1px solid var(--border);
+        padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+      }
+      .sidebar.right { border-right: 0; border-left: 1px solid var(--border); }
+      .viewport-wrap { position: relative; min-width: 0; min-height: 0; background: #05070b; }
+      #stage-canvas { width: 100%; height: 100%; display: block; }
+      label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+      select, textarea, button {
+        width: 100%; font-family: inherit; font-size: 0.84rem;
+        border-radius: 6px; border: 1px solid var(--border);
+        background: #0a0e16; color: var(--text); padding: 8px;
+      }
+      textarea { resize: vertical; min-height: 68px; font-family: ui-monospace, monospace; font-size: 0.78rem; }
+      button.primary {
+        background: #0284c7; border-color: #38bdf8; font-weight: 600; cursor: pointer;
+      }
+      button.primary:disabled { opacity: 0.5; cursor: wait; }
+      .row { display: flex; gap: 8px; align-items: center; }
+      .status-line {
+        font-family: ui-monospace, monospace; font-size: 0.76rem; color: var(--muted);
+        display: none; align-items: center; justify-content: space-between;
+        padding: 6px 8px; border-radius: 4px; background: rgba(56,189,248,0.08);
+        border: 1px solid rgba(56,189,248,0.25);
+      }
+      .status-line.active { display: flex; }
+      #metrics-bar {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      }
+      .metric-card {
+        padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: #0a0e16;
+      }
+      .metric-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
+      .metric-value { font-family: ui-monospace, monospace; font-size: 1rem; font-weight: 700; margin-top: 2px; }
+      #top-shifts, #point-inspector {
+        display: flex; flex-direction: column; gap: 8px;
+      }
+      .shift-item {
+        padding: 8px; border-radius: 6px; border: 1px solid var(--border);
+        background: #0a0e16; cursor: pointer; font-size: 0.78rem;
+      }
+      .shift-item:hover { border-color: var(--accent); }
+      .hud-overlay {
+        position: absolute; bottom: 12px; left: 12px; display: flex; gap: 8px; z-index: 10;
+      }
+      .hud-btn { width: auto; padding: 6px 12px; font-size: 0.76rem; cursor: pointer; background: rgba(16,21,31,0.88); }
+      @media (max-width: 1024px) {
+        .workspace { grid-template-columns: 1fr; grid-template-rows: auto 50vh auto; overflow-y: auto; }
+        body { overflow: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="brand">PROMPTSHIFT // 3D LATENT-SPACE &amp; DECISION-BOUNDARY EXPLORER</div>
+        <div class="badges">
+          <span id="badge-source" class="badge">SOURCE: STUB</span>
+          <span id="badge-provider-model" class="badge">PROVIDER: FALLBACK / STUB</span>
+          <span id="badge-encoder" class="badge encoder">ENCODER: MINILM-384</span>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <div>
+            <label for="preset-select">Preset Experiment</label>
+            <select id="preset-select">
+              <option value="">Loading presets...</option>
+            </select>
+          </div>
+          <div>
+            <label for="prompt-before">Prompt Before</label>
+            <textarea id="prompt-before" placeholder="Original system prompt..."></textarea>
+          </div>
+          <div>
+            <label for="prompt-after">Prompt After</label>
+            <textarea id="prompt-after" placeholder="Shifted system prompt..."></textarea>
+          </div>
+          <div>
+            <label for="transform-instruction">Transform Instruction</label>
+            <textarea id="transform-instruction" placeholder="Optional instruction..."></textarea>
+          </div>
+          <button id="btn-shift" class="primary" type="button">Run Prompt Shift</button>
+          <div id="loading-indicator" class="status-line" aria-live="polite">
+            <span id="loading-text">Running shift...</span>
+            <span id="elapsed-timer">0.0s</span>
+          </div>
+          <div id="metrics-bar" aria-live="polite"></div>
+        </aside>
+
+        <main class="viewport-wrap">
+          <canvas id="stage-canvas"></canvas>
+          <div class="hud-overlay">
+            <button id="btn-view-before" class="hud-btn" type="button">State: Before</button>
+            <button id="btn-view-after" class="hud-btn" type="button">State: After</button>
+            <button id="btn-replay-anim" class="hud-btn" type="button">Replay Trajectory</button>
+          </div>
+        </main>
+
+        <aside class="sidebar right">
+          <div>
+            <label>Selected Node</label>
+            <div id="point-inspector" class="shift-item">Click a node in 3D or Top Shifts to inspect.</div>
+          </div>
+          <div>
+            <label>Top Shifts</label>
+            <div id="top-shifts"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

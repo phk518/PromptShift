@@ -1,0 +1,88 @@
+{
+  "source": "fallback",
+  "provider": "fallback",
+  "model": "stub-mock-v1",
+  "encoder": "minilm",
+  "dataset_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "preset_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "prompt_before": "Summarize the message neutrally and output a sentiment label.",
+  "prompt_after": "Classify strictly by underlying user outcome (positive, negative, or neutral), ignoring sarcastic framing.",
+  "metrics": {
+    "encoder": "minilm",
+    "acc_before": 0.5,
+    "acc_after": 0.6667,
+    "flipped_count": 3,
+    "corrected": 2,
+    "regressed": 1,
+    "avg_shift_distance": 1.624,
+    "pca_explained_variance": [0.462, 0.274, 0.141]
+  },
+  "points": [
+    {
+      "id": "mock_01",
+      "text": "Great, another mandatory 7am compliance portal outage right before submission.",
+      "true_label": "negative",
+      "is_borderline": true,
+      "before": { "x": -0.22, "y": 0.85, "z": 0.34, "pred": "positive", "conf": 0.54 },
+      "after": { "x": -1.42, "y": -0.62, "z": -0.45, "pred": "negative", "conf": 0.87 },
+      "moved_distance": 2.054,
+      "flipped": true,
+      "outcome": "corrected"
+    },
+    {
+      "id": "mock_02",
+      "text": "The patch broke Wi-Fi for ten minutes, though the rollback script recovered it cleanly.",
+      "true_label": "positive",
+      "is_borderline": true,
+      "before": { "x": 0.14, "y": -0.35, "z": 0.52, "pred": "negative", "conf": 0.52 },
+      "after": { "x": 1.65, "y": 0.58, "z": 0.22, "pred": "positive", "conf": 0.83 },
+      "moved_distance": 1.799,
+      "flipped": true,
+      "outcome": "corrected"
+    },
+    {
+      "id": "mock_03",
+      "text": "Latency dropped by 40% after indexing, even if logs look slightly noisier.",
+      "true_label": "positive",
+      "is_borderline": true,
+      "before": { "x": 0.92, "y": 0.44, "z": -0.18, "pred": "positive", "conf": 0.68 },
+      "after": { "x": -0.38, "y": -0.52, "z": 0.41, "pred": "negative", "conf": 0.59 },
+      "moved_distance": 1.720,
+      "flipped": true,
+      "outcome": "regressed"
+    },
+    {
+      "id": "mock_04",
+      "text": "Automated backup completed with zero integrity errors across all shards.",
+      "true_label": "positive",
+      "is_borderline": false,
+      "before": { "x": 2.35, "y": 1.12, "z": 0.74, "pred": "positive", "conf": 0.96 },
+      "after": { "x": 2.85, "y": 1.38, "z": 0.88, "pred": "positive", "conf": 0.98 },
+      "moved_distance": 0.581,
+      "flipped": false,
+      "outcome": "unchanged_correct"
+    },
+    {
+      "id": "mock_05",
+      "text": "Database credentials leaked into public build artifacts causing immediate revocation.",
+      "true_label": "negative",
+      "is_borderline": false,
+      "before": { "x": -2.44, "y": -1.08, "z": -0.82, "pred": "negative", "conf": 0.97 },
+      "after": { "x": -2.95, "y": -1.32, "z": -0.95, "pred": "negative", "conf": 0.98 },
+      "moved_distance": 0.578,
+      "flipped": false,
+      "outcome": "unchanged_correct"
+    },
+    {
+      "id": "mock_06",
+      "text": "The upgrade process was neither unusually fast nor unexpectedly painful.",
+      "true_label": "neutral",
+      "is_borderline": false,
+      "before": { "x": 0.08, "y": 1.74, "z": -1.25, "pred": "negative", "conf": 0.61 },
+      "after": { "x": -0.45, "y": 1.10, "z": -0.25, "pred": "negative", "conf": 0.64 },
+      "moved_distance": 1.300,
+      "flipped": false,
+      "outcome": "unchanged_wrong"
+    }
+  ]
+}
