@@ -98,9 +98,46 @@
       }
       .shift-item:hover { border-color: var(--accent); }
       .hud-overlay {
-        position: absolute; bottom: 12px; left: 12px; display: flex; gap: 8px; z-index: 10;
+        position: absolute; bottom: 12px; left: 12px; right: 12px;
+        display: flex; justify-content: space-between; align-items: center;
+        gap: 8px; flex-wrap: wrap; z-index: 10; pointer-events: none;
       }
-      .hud-btn { width: auto; padding: 6px 12px; font-size: 0.76rem; cursor: pointer; background: rgba(16,21,31,0.88); }
+      .hud-group {
+        display: flex; gap: 6px; flex-wrap: wrap; pointer-events: auto;
+      }
+      .hud-btn {
+        width: auto; padding: 6px 11px; font-size: 0.75rem; cursor: pointer;
+        background: rgba(16,21,31,0.9); border: 1px solid var(--border); color: var(--text);
+      }
+      .hud-btn:hover { border-color: var(--accent); }
+      .hud-btn.active {
+        background: rgba(2,132,199,0.28); border-color: var(--accent); color: #ffffff; font-weight: 600;
+      }
+      .stage-legend {
+        position: absolute; top: 12px; left: 12px; z-index: 10; pointer-events: none;
+        background: rgba(11,15,23,0.86); border: 1px solid var(--border);
+        border-radius: 8px; padding: 8px 11px; font-size: 0.73rem; line-height: 1.5;
+        backdrop-filter: blur(6px); max-width: 245px;
+      }
+      .legend-title {
+        font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.06em;
+        color: var(--muted); margin-bottom: 4px; font-weight: 700;
+      }
+      .legend-row { display: flex; align-items: center; gap: 7px; color: var(--text); }
+      .legend-dot {
+        width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; display: inline-block;
+      }
+      .legend-ring {
+        width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; display: inline-block;
+        border: 2px solid #38bdf8;
+      }
+      .legend-sub { color: var(--muted); font-size: 0.69rem; margin-left: auto; }
+      .stage-state-pill {
+        position: absolute; top: 12px; right: 12px; z-index: 10; pointer-events: none;
+        background: rgba(11,15,23,0.86); border: 1px solid var(--border);
+        border-radius: 999px; padding: 5px 11px; font-family: ui-monospace, monospace;
+        font-size: 0.72rem; color: var(--accent); letter-spacing: 0.04em;
+      }
       @media (max-width: 1024px) {
         .workspace { grid-template-columns: 1fr; grid-template-rows: auto 50vh auto; overflow-y: auto; }
         body { overflow: auto; }
@@ -148,10 +185,19 @@
 
         <main class="viewport-wrap">
           <canvas id="stage-canvas"></canvas>
+          <div id="stage-legend" class="stage-legend"></div>
+          <div id="stage-state-pill" class="stage-state-pill">VIEWING: AFTER</div>
           <div class="hud-overlay">
-            <button id="btn-view-before" class="hud-btn" type="button">State: Before</button>
-            <button id="btn-view-after" class="hud-btn" type="button">State: After</button>
-            <button id="btn-replay-anim" class="hud-btn" type="button">Replay Trajectory</button>
+            <div class="hud-group">
+              <button id="btn-view-before" class="hud-btn" type="button">Before</button>
+              <button id="btn-view-after" class="hud-btn active" type="button">After</button>
+              <button id="btn-replay-anim" class="hud-btn" type="button">Replay</button>
+              <button id="btn-reset-cam" class="hud-btn" type="button">Reset View</button>
+            </div>
+            <div class="hud-group">
+              <button id="btn-color-mode" class="hud-btn active" type="button">Color: Good vs Bad</button>
+              <button id="btn-focus-mode" class="hud-btn active" type="button">Focus: Changes &amp; Errors</button>
+            </div>
           </div>
         </main>
 

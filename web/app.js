@@ -8,6 +8,8 @@ const ANIM_DURATION_MS = 1400;
 
 const DOM = {
   canvas: document.getElementById('stage-canvas'),
+  stageLegend: document.getElementById('stage-legend'),
+  stageStatePill: document.getElementById('stage-state-pill'),
   badgeSource: document.getElementById('badge-source'),
   badgeProviderModel: document.getElementById('badge-provider-model'),
   badgeEncoder: document.getElementById('badge-encoder'),
@@ -25,13 +27,23 @@ const DOM = {
   btnViewBefore: document.getElementById('btn-view-before'),
   btnViewAfter: document.getElementById('btn-view-after'),
   btnReplayAnim: document.getElementById('btn-replay-anim'),
+  btnResetCam: document.getElementById('btn-reset-cam'),
+  btnColorMode: document.getElementById('btn-color-mode'),
+  btnFocusMode: document.getElementById('btn-focus-mode'),
 };
 
 const OUTCOME_COLORS = {
   corrected: new THREE.Color('#22c55e'),
   regressed: new THREE.Color('#ef4444'),
-  unchanged_correct: new THREE.Color('#64748b'),
+  unchanged_correct: new THREE.Color('#475569'),
   unchanged_wrong: new THREE.Color('#f59e0b'),
+};
+
+const OUTCOME_META = {
+  corrected: { hex: '#22c55e', label: 'FIXED (GOOD)', short: 'Fixed (Good)' },
+  regressed: { hex: '#ef4444', label: 'BROKE (BAD)', short: 'Broke (Bad)' },
+  unchanged_wrong: { hex: '#f59e0b', label: 'STILL WRONG', short: 'Still Wrong' },
+  unchanged_correct: { hex: '#64748b', label: 'STILL RIGHT', short: 'Still Right' },
 };
 
 const CLASS_PALETTE = [
@@ -50,6 +62,8 @@ const state = {
   animStartTime: 0,
   activeTimerId: null,
   isShifting: false,
+  colorMode: 'outcome',
+  focusChangesOnly: true,
   panelsModule: null,
   templates: null,
   crystalMesh: null,
@@ -313,6 +327,79 @@ function clearViz() {
   state.beaconPointIds = [];
 }
 
+function renderStageLegend(points, labelColors) {
+  if (!DOM.stageLegend) return;
+  const counts = { corrected: 0, regressed: 0, unchanged_wrong: 0, unchanged_correct: 0 };
+  for (const p of points) {
+    if (Object.prototype.hasOwnProperty.call(counts, p.outcome)) counts[p.outcome] += 1;
+  }
+
+  let rowsHtml = '';
+  if (state.colorMode === 'outcome') {
+    rowsHtml = ['corrected', 'regressed', 'unchanged_wrong', 'unchanged_correct']
+      .map((key) => {
+        const meta = OUTCOME_META[key];
+        return `<div class="legend-row">
+          <span class="legend-dot" style="background:${meta.hex};"></span>
+          <span>${meta.short}</span>
+          <span class="legend-sub">${counts[key]}</span>
+        </div>`;
+      })
+      .join('');
+  } else {
+    rowsHtml = Array.from(labelColors.entries())
+      .map(([lbl, col]) => `<div class="legend-row">
+        <span class="legend-dot" style="background:#${col.getHexString()};"></span>
+        <span>${escapeHtml(lbl)}</span>
+      </div>`)
+      .join('');
+    rowsHtml += `<div class="legend-row" style="margin-top:4px;border-top:1px solid var(--border);padding-top:4px;">
+      <span class="legend-dot" style="background:#22c55e;"></span>
+      <span>Green arrow = Fixed</span>
+    </div>
+    <div class="legend-row">
+      <span class="legend-dot" style="background:#ef4444;"></span>
+      <span>Red arrow = Broke</span>
+    </div>`;
+  }
+
+  DOM.stageLegend.innerHTML = `
+    <div class="legend-title">${state.colorMode === 'outcome' ? 'Outcome Guide' : 'Category Guide'}</div>
+    ${rowsHtml}
+    <div class="legend-row" style="margin-top:4px;border-top:1px solid var(--border);padding-top:4px;color:var(--muted);font-size:0.69rem;">
+      <span class="legend-ring"></span><span>Ring: Borderline</span>
+      <span class="legend-ring" style="border-color:#facc15;margin-left:6px;"></span><span>Selected</span>
+    </div>
+  `;
+}
+
+function updateViewHud() {
+  if (DOM.btnViewBefore && DOM.btnViewAfter) {
+    DOM.btnViewBefore.classList.toggle('active', !state.isPlaying && state.animT < 0.5);
+    DOM.btnViewAfter.classList.toggle('active', !state.isPlaying && state.animT >= 0.5);
+  }
+  if (DOM.stageStatePill) {
+    if (state.isPlaying) {
+      DOM.stageStatePill.textContent = 'ANIMATING SHIFT...';
+    } else if (state.animT < 0.5) {
+      DOM.stageStatePill.textContent = 'VIEWING: BEFORE';
+    } else {
+      DOM.stageStatePill.textContent = 'VIEWING: AFTER';
+    }
+  }
+  if (DOM.btnColorMode) {
+    const isOutcome = state.colorMode === 'outcome';
+    DOM.btnColorMode.textContent = isOutcome ? 'Color: Good vs Bad' : 'Color: Category';
+    DOM.btnColorMode.classList.toggle('active', isOutcome);
+  }
+  if (DOM.btnFocusMode) {
+    DOM.btnFocusMode.textContent = state.focusChangesOnly
+      ? 'Focus: Changes & Errors'
+      : 'Show: All 60 Trails';
+    DOM.btnFocusMode.classList.toggle('active', state.focusChangesOnly);
+  }
+}
+
 function rebuildVisualization(payload) {
   if (!state.templates || !payload || !Array.isArray(payload.points)) return;
   clearViz();
@@ -322,6 +409,8 @@ function rebuildVisualization(payload) {
   if (points.length === 0) return;
 
   const labelColors = getLabelColorMap(points);
+  renderStageLegend(points, labelColors);
+  updateViewHud();
   const count = points.length;
 
   const crystalMesh = new THREE.InstancedMesh(
@@ -334,35 +423,37 @@ function rebuildVisualization(payload) {
 
   const borderlineIndices = [];
   const arrowEntries = [];
+  const trailPoints = [];
 
-  const dummyColor = new THREE.Color();
   for (let i = 0; i < count; i++) {
     const p = points[i];
     state.crystalPointIds.push(p.id);
-    const baseColor = labelColors.get(String(p.true_label)) || CLASS_PALETTE[0];
-    const outcomeTint = OUTCOME_COLORS[p.outcome];
-    if (p.flipped && outcomeTint) {
-      dummyColor.copy(baseColor).lerp(outcomeTint, 0.55);
-    } else {
-      dummyColor.copy(baseColor);
-    }
-    crystalMesh.setColorAt(i, dummyColor);
+    const nodeColor =
+      state.colorMode === 'outcome'
+        ? OUTCOME_COLORS[p.outcome] || OUTCOME_COLORS.unchanged_correct
+        : labelColors.get(String(p.true_label)) || CLASS_PALETTE[0];
+    crystalMesh.setColorAt(i, nodeColor);
 
-    if (p.is_borderline) {
+    const includeTrail = !state.focusChangesOnly || p.outcome !== 'unchanged_correct';
+    if (p.is_borderline && includeTrail) {
       borderlineIndices.push(i);
     }
-    const dx = p.after.x - p.before.x;
-    const dy = p.after.y - p.before.y;
-    const dz = p.after.z - p.before.z;
-    if (dx * dx + dy * dy + dz * dz > 1e-5) {
-      arrowEntries.push(p);
+
+    if (includeTrail) {
+      trailPoints.push(p);
+      const dx = p.after.x - p.before.x;
+      const dy = p.after.y - p.before.y;
+      const dz = p.after.z - p.before.z;
+      if (dx * dx + dy * dy + dz * dz > 1e-5) {
+        arrowEntries.push(p);
+      }
     }
   }
   if (crystalMesh.instanceColor) crystalMesh.instanceColor.needsUpdate = true;
   vizGroup.add(crystalMesh);
   state.crystalMesh = crystalMesh;
 
-  // Borderline beacons
+  // Borderline beacons (shown for highlighted nodes, or all borderline in Show All mode)
   if (borderlineIndices.length > 0) {
     const beaconMesh = new THREE.InstancedMesh(
       state.templates.beaconGeo,
@@ -401,8 +492,7 @@ function rebuildVisualization(payload) {
       const p1 = new THREE.Vector3(p.after.x, p.after.y, p.after.z);
       dir.subVectors(p1, p0).normalize();
       quat.setFromUnitVectors(UP, dir);
-      // Place arrowhead slightly before destination crystal so it stays readable
-      pos.copy(p1).addScaledVector(dir, -0.19);
+      pos.copy(p1).addScaledVector(dir, -0.2);
       mat4.compose(pos, quat, scl);
       arrowMesh.setMatrixAt(ai, mat4);
       arrowMesh.setColorAt(ai, OUTCOME_COLORS[p.outcome] || new THREE.Color('#e2e8f0'));
@@ -414,41 +504,43 @@ function rebuildVisualization(payload) {
   }
 
   // LineSegments trajectory trails
-  const linePositions = new Float32Array(count * 6);
-  const lineColors = new Float32Array(count * 6);
-  for (let i = 0; i < count; i++) {
-    const p = points[i];
-    const base = i * 6;
-    linePositions[base + 0] = p.before.x;
-    linePositions[base + 1] = p.before.y;
-    linePositions[base + 2] = p.before.z;
-    linePositions[base + 3] = p.after.x;
-    linePositions[base + 4] = p.after.y;
-    linePositions[base + 5] = p.after.z;
+  if (trailPoints.length > 0) {
+    const linePositions = new Float32Array(trailPoints.length * 6);
+    const lineColors = new Float32Array(trailPoints.length * 6);
+    for (let i = 0; i < trailPoints.length; i++) {
+      const p = trailPoints[i];
+      const base = i * 6;
+      linePositions[base + 0] = p.before.x;
+      linePositions[base + 1] = p.before.y;
+      linePositions[base + 2] = p.before.z;
+      linePositions[base + 3] = p.after.x;
+      linePositions[base + 4] = p.after.y;
+      linePositions[base + 5] = p.after.z;
 
-    const c = OUTCOME_COLORS[p.outcome] || new THREE.Color('#64748b');
-    lineColors[base + 0] = c.r;
-    lineColors[base + 1] = c.g;
-    lineColors[base + 2] = c.b;
-    lineColors[base + 3] = c.r;
-    lineColors[base + 4] = c.g;
-    lineColors[base + 5] = c.b;
+      const c = OUTCOME_COLORS[p.outcome] || new THREE.Color('#64748b');
+      lineColors[base + 0] = c.r;
+      lineColors[base + 1] = c.g;
+      lineColors[base + 2] = c.b;
+      lineColors[base + 3] = c.r;
+      lineColors[base + 4] = c.g;
+      lineColors[base + 5] = c.b;
+    }
+    const lineGeo = new THREE.BufferGeometry();
+    lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+    lineGeo.setAttribute('color', new THREE.BufferAttribute(lineColors, 3));
+    const lineMat = new THREE.LineBasicMaterial({
+      vertexColors: true,
+      transparent: true,
+      opacity: state.focusChangesOnly ? 0.85 : 0.45,
+    });
+    const trailLines = new THREE.LineSegments(lineGeo, lineMat);
+    trailLines.name = 'trajectory_trails';
+    vizGroup.add(trailLines);
+    state.trailLines = trailLines;
   }
-  const lineGeo = new THREE.BufferGeometry();
-  lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
-  lineGeo.setAttribute('color', new THREE.BufferAttribute(lineColors, 3));
-  const lineMat = new THREE.LineBasicMaterial({
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.72,
-  });
-  const trailLines = new THREE.LineSegments(lineGeo, lineMat);
-  trailLines.name = 'trajectory_trails';
-  vizGroup.add(trailLines);
-  state.trailLines = trailLines;
 
   // Selection ring indicator
-  const ringGeo = new THREE.TorusGeometry(0.28, 0.022, 8, 32);
+  const ringGeo = new THREE.TorusGeometry(0.28, 0.024, 8, 32);
   ringGeo.rotateX(Math.PI / 2);
   const ringMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
   const ring = new THREE.Mesh(ringGeo, ringMat);
@@ -476,7 +568,10 @@ function updatePositionsForT(tRaw) {
     const z = THREE.MathUtils.lerp(p.before.z, p.after.z, t);
     pos.set(x, y, z);
 
-    const k = p.is_borderline ? 1.35 : 1.0;
+    let k = p.is_borderline ? 1.35 : 1.0;
+    if (state.focusChangesOnly) {
+      k = p.outcome === 'unchanged_correct' ? 0.52 : p.is_borderline ? 1.5 : 1.25;
+    }
     scl.set(k, k, k);
     mat4.compose(pos, quat, scl);
     state.crystalMesh.setMatrixAt(i, mat4);
@@ -484,7 +579,7 @@ function updatePositionsForT(tRaw) {
   state.crystalMesh.instanceMatrix.needsUpdate = true;
 
   if (state.beaconMesh && state.beaconPointIds.length > 0) {
-    scl.set(1.15, 1.15, 1.15);
+    scl.set(1.2, 1.2, 1.2);
     state.beaconPointIds.forEach((ptId, bi) => {
       const p = state.pointById.get(ptId);
       if (!p) return;
@@ -518,6 +613,7 @@ function playTrajectory() {
   state.animT = 0;
   state.isPlaying = true;
   state.animStartTime = performance.now();
+  updateViewHud();
   updatePositionsForT(0);
 }
 
@@ -546,25 +642,22 @@ function renderPointInspector(point) {
     DOM.pointInspector.innerHTML = 'Click a node in 3D or Top Shifts to inspect.';
     return;
   }
-  const badgeColor =
-    point.outcome === 'corrected'
-      ? '#22c55e'
-      : point.outcome === 'regressed'
-        ? '#ef4444'
-        : '#f59e0b';
+  const meta = OUTCOME_META[point.outcome] || { hex: '#94a3b8', label: String(point.outcome || '') };
+  const beforeOk = point.before.pred === point.true_label;
+  const afterOk = point.after.pred === point.true_label;
 
   DOM.pointInspector.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
       <strong>${escapeHtml(point.id)}</strong>
-      <span style="font-size:0.7rem;color:${badgeColor};text-transform:uppercase;">
-        ${escapeHtml(point.outcome)}
+      <span style="font-size:0.7rem;font-weight:700;color:${meta.hex};text-transform:uppercase;">
+        ${escapeHtml(meta.label)}
       </span>
     </div>
     <div style="font-size:0.76rem;color:#cbd5e1;margin-bottom:8px;">${escapeHtml(point.text)}</div>
     <div style="font-family:ui-monospace,monospace;font-size:0.72rem;color:#94a3b8;display:grid;gap:3px;">
-      <div>True Label: <b>${escapeHtml(point.true_label)}</b> | Borderline: <b>${point.is_borderline ? 'YES' : 'NO'}</b></div>
-      <div>Before: ${escapeHtml(point.before.pred)} (${Number(point.before.conf).toFixed(2)})</div>
-      <div>After: ${escapeHtml(point.after.pred)} (${Number(point.after.conf).toFixed(2)})</div>
+      <div>True Label: <b style="color:#e6ecf5;">${escapeHtml(point.true_label)}</b> | Borderline: <b>${point.is_borderline ? 'YES' : 'NO'}</b></div>
+      <div>Before: <span style="color:${beforeOk ? '#22c55e' : '#ef4444'};">${escapeHtml(point.before.pred)} (${beforeOk ? 'right' : 'wrong'}, ${Number(point.before.conf).toFixed(2)})</span></div>
+      <div>After: <span style="color:${afterOk ? '#22c55e' : '#ef4444'};">${escapeHtml(point.after.pred)} (${afterOk ? 'right' : 'wrong'}, ${Number(point.after.conf).toFixed(2)})</span></div>
       <div>Shift Distance: ${Number(point.moved_distance).toFixed(3)} BU</div>
     </div>
   `;
@@ -794,16 +887,36 @@ DOM.btnShift.addEventListener('click', () => runShift(false));
 DOM.btnViewBefore.addEventListener('click', () => {
   state.isPlaying = false;
   state.animT = 0.0;
+  updateViewHud();
   updatePositionsForT(0.0);
 });
 
 DOM.btnViewAfter.addEventListener('click', () => {
   state.isPlaying = false;
   state.animT = 1.0;
+  updateViewHud();
   updatePositionsForT(1.0);
 });
 
 DOM.btnReplayAnim.addEventListener('click', () => playTrajectory());
+
+DOM.btnResetCam?.addEventListener('click', () => {
+  camera.position.set(6.6, 4.9, 7.4);
+  controls.target.set(0, 0, 0);
+  controls.update();
+});
+
+DOM.btnColorMode?.addEventListener('click', () => {
+  state.colorMode = state.colorMode === 'outcome' ? 'category' : 'outcome';
+  if (state.payload) rebuildVisualization(state.payload);
+  else updateViewHud();
+});
+
+DOM.btnFocusMode?.addEventListener('click', () => {
+  state.focusChangesOnly = !state.focusChangesOnly;
+  if (state.payload) rebuildVisualization(state.payload);
+  else updateViewHud();
+});
 
 // Raycast selection on click without interfering with OrbitControls dragging
 const raycaster = new THREE.Raycaster();
@@ -844,6 +957,7 @@ function animate(now) {
     updatePositionsForT(rawT);
     if (rawT >= 1.0) {
       state.isPlaying = false;
+      updateViewHud();
     }
   }
   controls.update();
