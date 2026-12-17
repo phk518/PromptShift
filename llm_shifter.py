@@ -12,7 +12,7 @@ _GEMINI_URL_TMPL = "https://generativelanguage.googleapis.com/v1beta/models/{mod
 _DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 _USER_AGENT = "PromptShift/1.0"
 _BATCH_SIZE = 20
-_MAX_429_RETRIES = 3
+_MAX_429_RETRIES = 5
 
 _DURATION_PART_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(ms|h|m|s)", re.IGNORECASE)
 
@@ -390,24 +390,34 @@ def _run_provider_pass(
 
     for b_idx, batch in enumerate(batches):
         is_last_batch = (b_idx == len(batches) - 1) and not more_passes_after
-        if provider == "groq":
-            batch_map = _call_groq_batch(
-                batch,
-                active_prompt,
-                transform_instruction,
-                api_key,
-                deadline,
-                pace_after=not is_last_batch,
-            )
-        else:
-            batch_map = _call_gemini_batch(
-                batch,
-                active_prompt,
-                transform_instruction,
-                api_key,
-                model,
-                deadline,
-            )
+        batch_attempts = 0
+        while True:
+            try:
+                if provider == "groq":
+                    batch_map = _call_groq_batch(
+                        batch,
+                        active_prompt,
+                        transform_instruction,
+                        api_key,
+                        deadline,
+                        pace_after=not is_last_batch,
+                    )
+                else:
+                    batch_map = _call_gemini_batch(
+                        batch,
+                        active_prompt,
+                        transform_instruction,
+                        api_key,
+                        model,
+                        deadline,
+                    )
+                break
+            except (_ProviderError, ValueError, json.JSONDecodeError) as exc:
+                batch_attempts += 1
+                if batch_attempts >= 2 or (deadline - time.monotonic()) <= 3.0:
+                    raise
+                print(f"[llm_shifter] Retrying {provider} batch {b_idx + 1} after transient error: {exc}", flush=True)
+                time.sleep(1.5)
 
         collected.update(batch_map)
         missing = [item for item in batch if item["id"] not in collected]
@@ -495,6 +505,14 @@ def _offline_contextualize(text: str, active_prompt: str, transform_instruction:
             "underlying",
             "ignore",
             "risk",
+            "triage",
+            "malicious",
+            "breach",
+            "unauthorized",
+            "suspicious",
+            "forensic",
+            "compliance",
+            "zero-trust",
         )
     )
     surface_mode = any(
@@ -547,15 +565,15 @@ def run_prompt_shift(
 ) -> tuple[list[str], list[str], dict]:
     clean_items = [{"id": str(item["id"]), "text": str(item["text"])} for item in items]
 
-    deadline_s = float(os.environ.get("PROMPTSHIFT_DEADLINE_S", "90"))
+    deadline_s = float(os.environ.get("PROMPTSHIFT_DEADLINE_S", "180"))
     deadline = time.monotonic() + deadline_s
 
     candidates: list[tuple[str, str, str]] = []
-    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip().strip('"').strip("'")
     if groq_key:
         candidates.append(("groq", _GROQ_MODEL, groq_key))
 
-    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip().strip('"').strip("'")
     if gemini_key:
         gemini_model = os.environ.get("GEMINI_MODEL", _DEFAULT_GEMINI_MODEL).strip() or _DEFAULT_GEMINI_MODEL
         candidates.append(("gemini", gemini_model, gemini_key))
@@ -612,7 +630,8 @@ def run_prompt_shift(
                 "provider": provider,
                 "model": model,
             }
-        except (_DeadlineExceededError, _NetworkBailoutError, _ProviderError, ValueError, json.JSONDecodeError):
+        except (_DeadlineExceededError, _NetworkBailoutError, _ProviderError, ValueError, json.JSONDecodeError) as exc:
+            print(f"[llm_shifter] {provider} ({model}) pass failed: {type(exc).__name__}: {exc}", flush=True)
             continue
 
     before_fallback = [

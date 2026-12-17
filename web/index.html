@@ -138,6 +138,51 @@
         border-radius: 999px; padding: 5px 11px; font-family: ui-monospace, monospace;
         font-size: 0.72rem; color: var(--accent); letter-spacing: 0.04em;
       }
+      .stage-landmarks {
+        position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5;
+      }
+      .landmark-pill {
+        position: absolute; left: 0; top: 0;
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 3px 8px; border-radius: 999px;
+        background: rgba(11,15,23,0.82); border: 1px solid rgba(148,163,184,0.28);
+        font-family: ui-monospace, monospace; font-size: 0.68rem; font-weight: 700;
+        letter-spacing: 0.04em; text-transform: uppercase; color: #e2e8f0;
+        white-space: nowrap; will-change: transform;
+      }
+      .landmark-dot {
+        width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+      }
+      .node-tooltip {
+        position: absolute; left: 0; top: 0; z-index: 12; pointer-events: none;
+        display: none; max-width: 260px; padding: 6px 9px; border-radius: 6px;
+        background: rgba(11,15,23,0.94); border: 1px solid var(--accent);
+        color: var(--text); font-size: 0.72rem; line-height: 1.35;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      }
+      .scrubber-wrap {
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 4px 10px; border-radius: 6px;
+        background: rgba(16,21,31,0.9); border: 1px solid var(--border);
+        font-family: ui-monospace, monospace; font-size: 0.71rem; color: var(--muted);
+      }
+      #shift-scrubber {
+        width: 110px; padding: 0; margin: 0; border: 0; background: transparent;
+        accent-color: var(--accent); cursor: pointer;
+      }
+      .rewrite-diff {
+        margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border);
+        display: grid; gap: 5px; font-size: 0.72rem; line-height: 1.38;
+      }
+      .rewrite-row {
+        padding: 5px 7px; border-radius: 4px; background: #0d131f;
+        border-left: 2px solid var(--muted); color: #cbd5e1;
+      }
+      .rewrite-row.after { border-left-color: var(--accent); color: #e2e8f0; }
+      .rewrite-tag {
+        display: block; font-family: ui-monospace, monospace; font-size: 0.65rem;
+        color: var(--muted); text-transform: uppercase; margin-bottom: 2px;
+      }
       @media (max-width: 1024px) {
         .workspace { grid-template-columns: 1fr; grid-template-rows: auto 50vh auto; overflow-y: auto; }
         body { overflow: auto; }
@@ -185,13 +230,20 @@
 
         <main class="viewport-wrap">
           <canvas id="stage-canvas"></canvas>
+          <div id="stage-landmarks" class="stage-landmarks"></div>
           <div id="stage-legend" class="stage-legend"></div>
           <div id="stage-state-pill" class="stage-state-pill">VIEWING: AFTER</div>
+          <div id="node-tooltip" class="node-tooltip"></div>
           <div class="hud-overlay">
             <div class="hud-group">
               <button id="btn-view-before" class="hud-btn" type="button">Before</button>
               <button id="btn-view-after" class="hud-btn active" type="button">After</button>
               <button id="btn-replay-anim" class="hud-btn" type="button">Replay</button>
+              <div class="scrubber-wrap" title="Scrub smoothly between Before (0%) and After (100%)">
+                <span>0%</span>
+                <input id="shift-scrubber" type="range" min="0" max="100" value="100" aria-label="Before to After progress" />
+                <span id="scrubber-pct">100%</span>
+              </div>
               <button id="btn-reset-cam" class="hud-btn" type="button">Reset View</button>
             </div>
             <div class="hud-group">

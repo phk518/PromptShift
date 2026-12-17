@@ -210,6 +210,17 @@ def shift_endpoint(req: ShiftRequest) -> Any:
         metrics = ml_result.get("metrics", {})
         encoder = metrics.get("encoder") or ENCODER_NAME
 
+        rewrites_by_id = {
+            str(item["id"]): (bt, at)
+            for item, bt, at in zip(sanitized_items, before_texts, after_texts)
+        }
+        points = ml_result.get("points", [])
+        for pt in points:
+            pair = rewrites_by_id.get(str(pt.get("id")))
+            if pair is not None:
+                pt["before_text"] = pair[0]
+                pt["after_text"] = pair[1]
+
         return {
             "source": meta.get("source", "fallback"),
             "provider": meta.get("provider", "fallback"),
@@ -220,7 +231,7 @@ def shift_endpoint(req: ShiftRequest) -> Any:
             "prompt_before": prompt_before,
             "prompt_after": prompt_after,
             "metrics": metrics,
-            "points": ml_result.get("points", []),
+            "points": points,
         }
     finally:
         shift_lock.release()

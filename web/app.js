@@ -5,11 +5,14 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const ANIM_DURATION_MS = 1400;
+const _projVec = new THREE.Vector3();
 
 const DOM = {
   canvas: document.getElementById('stage-canvas'),
+  stageLandmarks: document.getElementById('stage-landmarks'),
   stageLegend: document.getElementById('stage-legend'),
   stageStatePill: document.getElementById('stage-state-pill'),
+  nodeTooltip: document.getElementById('node-tooltip'),
   badgeSource: document.getElementById('badge-source'),
   badgeProviderModel: document.getElementById('badge-provider-model'),
   badgeEncoder: document.getElementById('badge-encoder'),
@@ -27,6 +30,8 @@ const DOM = {
   btnViewBefore: document.getElementById('btn-view-before'),
   btnViewAfter: document.getElementById('btn-view-after'),
   btnReplayAnim: document.getElementById('btn-replay-anim'),
+  shiftScrubber: document.getElementById('shift-scrubber'),
+  scrubberPct: document.getElementById('scrubber-pct'),
   btnResetCam: document.getElementById('btn-reset-cam'),
   btnColorMode: document.getElementById('btn-color-mode'),
   btnFocusMode: document.getElementById('btn-focus-mode'),
@@ -64,12 +69,16 @@ const state = {
   isShifting: false,
   colorMode: 'outcome',
   focusChangesOnly: true,
+  isOrbitDragging: false,
+  cameraTargetGoal: null,
+  landmarks: [],
   panelsModule: null,
   templates: null,
   crystalMesh: null,
   beaconMesh: null,
   arrowMesh: null,
   trailLines: null,
+  selectedTrailLine: null,
   selectionRing: null,
   crystalPointIds: [],
   beaconPointIds: [],
@@ -311,20 +320,121 @@ function clearViz() {
     const child = vizGroup.children[0];
     vizGroup.remove(child);
     if (child.geometry && child !== state.selectionRing?.geometry) {
-      // Shared template geometries are kept on state.templates; dispose only dynamic LineSegments geometry
-      if (child.isLineSegments) child.geometry.dispose();
+      if (child.isLineSegments || child.isLine) child.geometry.dispose();
     }
-    if (child.isLineSegments && child.material) {
+    if ((child.isLineSegments || child.isLine) && child.material) {
       child.material.dispose();
     }
   }
+  if (DOM.stageLandmarks) DOM.stageLandmarks.innerHTML = '';
+  state.landmarks = [];
   state.crystalMesh = null;
   state.beaconMesh = null;
   state.arrowMesh = null;
   state.trailLines = null;
+  state.selectedTrailLine = null;
   state.selectionRing = null;
   state.crystalPointIds = [];
   state.beaconPointIds = [];
+}
+
+function buildCategoryLandmarks(points, labelColors) {
+  if (!DOM.stageLandmarks) return;
+  DOM.stageLandmarks.innerHTML = '';
+  state.landmarks = [];
+
+  const accum = new Map();
+  for (const p of points) {
+    const lbl = String(p.true_label || '');
+    if (!lbl) continue;
+    let entry = accum.get(lbl);
+    if (!entry) {
+      entry = {
+        n: 0,
+        bx: 0, by: 0, bz: 0,
+        ax: 0, ay: 0, az: 0,
+      };
+      accum.set(lbl, entry);
+    }
+    entry.n += 1;
+    entry.bx += Number(p.before?.x || 0);
+    entry.by += Number(p.before?.y || 0);
+    entry.bz += Number(p.before?.z || 0);
+    entry.ax += Number(p.after?.x || 0);
+    entry.ay += Number(p.after?.y || 0);
+    entry.az += Number(p.after?.z || 0);
+  }
+
+  for (const [lbl, entry] of accum.entries()) {
+    if (entry.n === 0) continue;
+    const inv = 1 / entry.n;
+    const col = labelColors.get(lbl) || CLASS_PALETTE[0];
+    const el = document.createElement('div');
+    el.className = 'landmark-pill';
+    el.innerHTML = `<span class="landmark-dot" style="background:#${col.getHexString()};"></span><span>${escapeHtml(lbl.replace(/_/g, ' '))}</span>`;
+    DOM.stageLandmarks.appendChild(el);
+
+    const beforeVec = new THREE.Vector3(entry.bx * inv, entry.by * inv + 0.42, entry.bz * inv);
+    const afterVec = new THREE.Vector3(entry.ax * inv, entry.ay * inv + 0.42, entry.az * inv);
+    state.landmarks.push({
+      label: lbl,
+      el,
+      beforeVec,
+      afterVec,
+      worldVec: afterVec.clone(),
+      lastX: -9999,
+      lastY: -9999,
+      visible: false,
+    });
+  }
+}
+
+function projectLandmarks() {
+  if (!DOM.stageLandmarks || state.landmarks.length === 0) return;
+  const w = DOM.canvas.clientWidth;
+  const h = DOM.canvas.clientHeight;
+  if (!w || !h) return;
+
+  for (const lm of state.landmarks) {
+    _projVec.copy(lm.worldVec).project(camera);
+    if (_projVec.z > 1 || _projVec.z < -1) {
+      if (lm.visible) {
+        lm.el.style.display = 'none';
+        lm.visible = false;
+      }
+      continue;
+    }
+    const sx = (_projVec.x * 0.5 + 0.5) * w;
+    const sy = (-_projVec.y * 0.5 + 0.5) * h;
+    if (!lm.visible) {
+      lm.el.style.display = 'inline-flex';
+      lm.visible = true;
+    }
+    if (Math.abs(sx - lm.lastX) > 0.25 || Math.abs(sy - lm.lastY) > 0.25) {
+      lm.lastX = sx;
+      lm.lastY = sy;
+      lm.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+    }
+  }
+}
+
+function hideNodeTooltip() {
+  if (DOM.nodeTooltip) DOM.nodeTooltip.style.display = 'none';
+  if (DOM.canvas && !state.isOrbitDragging) DOM.canvas.style.cursor = 'grab';
+}
+
+function updateSelectedTrailSpotlight(point) {
+  const line = state.selectedTrailLine;
+  if (!line) return;
+  if (!point) {
+    line.visible = false;
+    return;
+  }
+  const attr = line.geometry.getAttribute('position');
+  attr.setXYZ(0, point.before.x, point.before.y, point.before.z);
+  attr.setXYZ(1, point.after.x, point.after.y, point.after.z);
+  attr.needsUpdate = true;
+  line.visible = true;
 }
 
 function renderStageLegend(points, labelColors) {
@@ -374,17 +484,23 @@ function renderStageLegend(points, labelColors) {
 }
 
 function updateViewHud() {
+  const pct = Math.round(Math.min(1, Math.max(0, state.animT)) * 100);
+  if (DOM.shiftScrubber) DOM.shiftScrubber.value = String(pct);
+  if (DOM.scrubberPct) DOM.scrubberPct.textContent = `${pct}%`;
+
   if (DOM.btnViewBefore && DOM.btnViewAfter) {
     DOM.btnViewBefore.classList.toggle('active', !state.isPlaying && state.animT < 0.5);
     DOM.btnViewAfter.classList.toggle('active', !state.isPlaying && state.animT >= 0.5);
   }
   if (DOM.stageStatePill) {
     if (state.isPlaying) {
-      DOM.stageStatePill.textContent = 'ANIMATING SHIFT...';
-    } else if (state.animT < 0.5) {
+      DOM.stageStatePill.textContent = `ANIMATING (${pct}%)`;
+    } else if (pct === 0) {
       DOM.stageStatePill.textContent = 'VIEWING: BEFORE';
-    } else {
+    } else if (pct === 100) {
       DOM.stageStatePill.textContent = 'VIEWING: AFTER';
+    } else {
+      DOM.stageStatePill.textContent = `SHIFT PROGRESS: ${pct}%`;
     }
   }
   if (DOM.btnColorMode) {
@@ -539,6 +655,21 @@ function rebuildVisualization(payload) {
     state.trailLines = trailLines;
   }
 
+  // Selected trajectory spotlight line (updated in-place without reallocating)
+  const selLineGeo = new THREE.BufferGeometry();
+  selLineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+  const selLineMat = new THREE.LineBasicMaterial({
+    color: 0xfacc15,
+    transparent: true,
+    opacity: 0.98,
+  });
+  const selLine = new THREE.Line(selLineGeo, selLineMat);
+  selLine.renderOrder = 2;
+  selLine.visible = false;
+  selLine.name = 'selected_trajectory_spotlight';
+  vizGroup.add(selLine);
+  state.selectedTrailLine = selLine;
+
   // Selection ring indicator
   const ringGeo = new THREE.TorusGeometry(0.28, 0.024, 8, 32);
   ringGeo.rotateX(Math.PI / 2);
@@ -548,6 +679,8 @@ function rebuildVisualization(payload) {
   vizGroup.add(ring);
   state.selectionRing = ring;
 
+  buildCategoryLandmarks(points, labelColors);
+  updateSelectedTrailSpotlight(state.selectedPointId ? state.pointById.get(state.selectedPointId) : null);
   updatePositionsForT(state.animT);
 }
 
@@ -607,6 +740,10 @@ function updatePositionsForT(tRaw) {
       state.selectionRing.visible = false;
     }
   }
+
+  for (const lm of state.landmarks) {
+    lm.worldVec.lerpVectors(lm.beforeVec, lm.afterVec, t);
+  }
 }
 
 function playTrajectory() {
@@ -645,6 +782,15 @@ function renderPointInspector(point) {
   const meta = OUTCOME_META[point.outcome] || { hex: '#94a3b8', label: String(point.outcome || '') };
   const beforeOk = point.before.pred === point.true_label;
   const afterOk = point.after.pred === point.true_label;
+  const beforeText = typeof point.before_text === 'string' ? point.before_text.trim() : '';
+  const afterText = typeof point.after_text === 'string' ? point.after_text.trim() : '';
+  const rewriteBlock =
+    beforeText && afterText
+      ? `<div class="rewrite-diff">
+          <div class="rewrite-row"><span class="rewrite-tag">LLM Before</span>${escapeHtml(beforeText)}</div>
+          <div class="rewrite-row after"><span class="rewrite-tag">LLM After</span>${escapeHtml(afterText)}</div>
+        </div>`
+      : '';
 
   DOM.pointInspector.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -660,6 +806,7 @@ function renderPointInspector(point) {
       <div>After: <span style="color:${afterOk ? '#22c55e' : '#ef4444'};">${escapeHtml(point.after.pred)} (${afterOk ? 'right' : 'wrong'}, ${Number(point.after.conf).toFixed(2)})</span></div>
       <div>Shift Distance: ${Number(point.moved_distance).toFixed(3)} BU</div>
     </div>
+    ${rewriteBlock}
   `;
 }
 
@@ -727,21 +874,30 @@ async function applyPayload(payload, autoPlay = true) {
   }
 
   const first = payload?.points?.[0] || null;
-  selectPoint(first ? first.id : null);
+  selectPoint(first ? first.id : null, false);
 
   if (autoPlay) {
     playTrajectory();
   } else {
     state.animT = 1.0;
     state.isPlaying = false;
+    updateViewHud();
     updatePositionsForT(1.0);
   }
 }
 
-export function selectPoint(pointId) {
+export function selectPoint(pointId, focusCamera = true) {
   state.selectedPointId = pointId;
   const pt = pointId ? state.pointById.get(pointId) : null;
   renderPointInspector(pt || null);
+  updateSelectedTrailSpotlight(pt || null);
+  if (focusCamera && pt) {
+    state.cameraTargetGoal = new THREE.Vector3(
+      (pt.before.x + pt.after.x) * 0.5,
+      (pt.before.y + pt.after.y) * 0.5,
+      (pt.before.z + pt.after.z) * 0.5,
+    );
+  }
   updatePositionsForT(state.animT);
 }
 
@@ -900,7 +1056,17 @@ DOM.btnViewAfter.addEventListener('click', () => {
 
 DOM.btnReplayAnim.addEventListener('click', () => playTrajectory());
 
+DOM.shiftScrubber?.addEventListener('input', (e) => {
+  const pct = Number(e.target.value);
+  if (!Number.isFinite(pct)) return;
+  state.isPlaying = false;
+  state.animT = Math.min(1, Math.max(0, pct / 100));
+  updateViewHud();
+  updatePositionsForT(state.animT);
+});
+
 DOM.btnResetCam?.addEventListener('click', () => {
+  state.cameraTargetGoal = null;
   camera.position.set(6.6, 4.9, 7.4);
   controls.target.set(0, 0, 0);
   controls.update();
@@ -918,13 +1084,74 @@ DOM.btnFocusMode?.addEventListener('click', () => {
   else updateViewHud();
 });
 
-// Raycast selection on click without interfering with OrbitControls dragging
+// Raycast selection & lightweight hover tooltip (skip while orbiting/dragging)
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 let pointerDownPos = null;
+let lastHoverRayMs = 0;
+
+controls.addEventListener('start', () => {
+  state.isOrbitDragging = true;
+  state.cameraTargetGoal = null;
+  hideNodeTooltip();
+});
+
+controls.addEventListener('end', () => {
+  state.isOrbitDragging = false;
+});
 
 DOM.canvas.addEventListener('pointerdown', (e) => {
   pointerDownPos = { x: e.clientX, y: e.clientY };
+  hideNodeTooltip();
+});
+
+DOM.canvas.addEventListener('pointerleave', () => {
+  hideNodeTooltip();
+});
+
+DOM.canvas.addEventListener('pointermove', (e) => {
+  if (state.isOrbitDragging || state.isPlaying || e.buttons !== 0 || pointerDownPos || !state.crystalMesh || !DOM.nodeTooltip) {
+    hideNodeTooltip();
+    return;
+  }
+  const now = performance.now();
+  if (now - lastHoverRayMs < 28) return;
+  lastHoverRayMs = now;
+
+  const rect = DOM.canvas.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObject(state.crystalMesh, false);
+  if (hits.length > 0 && hits[0].instanceId !== undefined) {
+    const ptId = state.crystalPointIds[hits[0].instanceId];
+    const pt = ptId ? state.pointById.get(ptId) : null;
+    if (pt) {
+      const meta = OUTCOME_META[pt.outcome] || { hex: '#94a3b8', short: String(pt.outcome || '') };
+      const localX = e.clientX - rect.left;
+      const localY = e.clientY - rect.top;
+      const tipLeft = Math.min(Math.max(localX + 14, 12), Math.max(12, rect.width - 250));
+      const tipTop = Math.min(Math.max(localY - 12, 12), Math.max(12, rect.height - 64));
+
+      DOM.nodeTooltip.innerHTML = `
+        <div style="display:flex;gap:8px;align-items:center;font-weight:700;">
+          <span>${escapeHtml(pt.id)}</span>
+          <span style="color:${meta.hex};">${escapeHtml(meta.short)}</span>
+          <span style="color:#94a3b8;margin-left:auto;">Δ ${Number(pt.moved_distance).toFixed(2)} BU</span>
+        </div>
+        <div style="color:#cbd5e1;margin-top:2px;font-family:ui-monospace,monospace;">
+          ${escapeHtml(pt.before.pred)} -&gt; ${escapeHtml(pt.after.pred)} (true: ${escapeHtml(pt.true_label)})
+        </div>
+      `;
+      DOM.nodeTooltip.style.transform = `translate3d(${tipLeft.toFixed(0)}px, ${tipTop.toFixed(0)}px, 0)`;
+      DOM.nodeTooltip.style.display = 'block';
+      DOM.canvas.style.cursor = 'pointer';
+      return;
+    }
+  }
+  hideNodeTooltip();
 });
 
 DOM.canvas.addEventListener('pointerup', (e) => {
@@ -941,7 +1168,7 @@ DOM.canvas.addEventListener('pointerup', (e) => {
   const hits = raycaster.intersectObject(state.crystalMesh, false);
   if (hits.length > 0 && hits[0].instanceId !== undefined) {
     const ptId = state.crystalPointIds[hits[0].instanceId];
-    if (ptId) selectPoint(ptId);
+    if (ptId) selectPoint(ptId, true);
   }
 });
 
@@ -955,12 +1182,21 @@ function animate(now) {
     const rawT = Math.min(1.0, elapsed / ANIM_DURATION_MS);
     state.animT = rawT;
     updatePositionsForT(rawT);
+    updateViewHud();
     if (rawT >= 1.0) {
       state.isPlaying = false;
       updateViewHud();
     }
   }
+  if (state.cameraTargetGoal) {
+    controls.target.lerp(state.cameraTargetGoal, 0.14);
+    if (controls.target.distanceToSquared(state.cameraTargetGoal) < 0.0004) {
+      controls.target.copy(state.cameraTargetGoal);
+      state.cameraTargetGoal = null;
+    }
+  }
   controls.update();
+  projectLandmarks();
   renderer.render(scene, camera);
 }
 
